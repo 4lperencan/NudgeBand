@@ -13,7 +13,8 @@ How the wristband works inside: the user, the hardware, the software and the cas
 | Version | Date | What changed |
 |---|---|---|
 | 0.1 | 22 December 2026 | First draft: hardware design, pin table, link to the requirements |
-| 0.2 | 23 December 2026 | Detection values changed after tests with sound files, reason for FFT added (section 5.1) |
+| 0.2 | 23 December 2026 | Detection values changed after tests with sound files, reason for FFT added (section 5.1), charging decision added (section 4.3), doorbell learning (section 5.3), loudness limit, stop button rule and first case concept (section 6) added |
+| 0.3 | 23 December 2026 | Traceability with files and tests (section 1), wording in section 5.1, use of GenAI added |
 
 > **Draft:** text marked **TODO** is still open.
 
@@ -25,23 +26,38 @@ How the wristband works inside: the user, the hardware, the software and the cas
 5. Software design
 6. Case design
 7. Open points
+8. Use of GenAI
 
 ---
 
 ## 1. From requirements to design
-The requirements R1 to R7 come from my Analysis and Advice document (section 3). Table 1 shows where each requirement is in this design.
+The requirements R1 to R7 come from my Analysis and Advice document (section 3). Table 1 shows where each requirement is in this design. Table 2 shows the files, tests and status.
 
-| Requirement | MoSCoW | Design element | Section | Status |
-|---|---|---|---|---|
-| R1 Recognise a smoke alarm and vibrate | Must | Microphone, detection steps, motor driver | 4.2, 5.1 | Hardware designed, first software works on the computer |
-| R2 No vibration on normal sounds | Must | Tone check and pattern check | 5.1 | First software works on the computer |
-| R3 At least 6 hours on a battery | Must | 350 mAh battery | 4.3 | Part chosen, current not measured |
-| R4 Switch on and off | Must | Slide switch between battery and XIAO | 4.3 | Done |
-| R5 Learn a doorbell | Should | LEARN button, learn state | 4.2, 5.2 | Button done, software open |
-| R6 Own carrier PCB | Should | PCB v1.1 | 4.4 | Design done, not ordered yet |
-| R7 Recognise a crying baby | Could | TinyML model | 5.3 | Open |
+| Requirement | MoSCoW | Design element | Section |
+|---|---|---|---|
+| R1 Recognise a smoke alarm and vibrate | Must | Microphone, detection steps, motor driver | 4.2, 5.1 |
+| R2 No vibration on normal sounds | Must | Tone check and pattern check | 5.1 |
+| R3 At least 6 hours on a battery | Must | 350 mAh battery | 4.3 |
+| R4 Switch on and off | Must | Slide switch between battery and XIAO | 4.3 |
+| R5 Learn a doorbell | Should | LEARN button, learn state | 4.2, 5.2, 5.3 |
+| R6 Own carrier PCB | Should | PCB v1.1 | 4.4 |
+| R7 Recognise a crying baby | Could | TinyML model | 5.4 |
 
 *Table 1. Requirements and design elements.*
+
+| Requirement | Code or board file | Tests | Status |
+|---|---|---|---|
+| R1 | `detector.cpp`, `fft.cpp`, `wristband.cpp`, `main.cpp` | T1; V1, V3, V4, V6 | Works on the computer, not tested on a board |
+| R2 | `detector.cpp` | T2; V1 | Works with test sounds, not tested with the wristband |
+| R3 | `wristkiCad.kicad_sch` (J2, SW2) | T3; V5 | Battery not ordered, current not measured |
+| R4 | `wristkiCad.kicad_sch` (SW2) | T4; V8 | Designed, not tested |
+| R5 | `doorbell.cpp`, `wristband.cpp`, `main.cpp` | T5; V2, V3, V6 | Works on the computer, not tested on a board |
+| R6 | `pcb/wristkiCad`, `pcb/release-v1.1` | T6; V7, V8 | ERC and DRC passed, not ordered yet |
+| R7 | - | T7 | Open |
+
+*Table 2. Traceability from requirements to files and tests. `main.cpp` is in `code/firmware/src`, the other `.cpp` files are in `code/alarm-detector` and `wristkiCad.kicad_sch` is in `pcb/wristkiCad`.*
+
+The tests are in the Validation document. T1 to T7 test the requirements. V1 to V8 are technical tests: V1 smoke alarm sound files (`sound.cpp`), V2 `doorbell_test`, V3 `wristband_test`, V4 calculation time on the board, V5 current, V6 loudness of the microphone at 1, 3 and 5 metres, V7 ERC and DRC, V8 electrical check after soldering.
 
 ---
 
@@ -60,7 +76,7 @@ The requirements R1 to R7 come from my Analysis and Advice document (section 3).
 | 6 | The alarm still sounds after 1 minute. | Presses again, or is already outside. | Still warned | Start to vibrate again |
 
 
-*Table 2. User journey.*
+*Table 3. User journey.*
 
 ---
 
@@ -90,7 +106,7 @@ Figure 1 shows the parts and how they connect.
 | SW2 | Slide switch | Turns the battery on and off. |
 | J2 | JST-PH 2.0 mm socket | Battery plug. |
 
-*Table 3. Main parts.*
+*Table 4. Main parts.*
 
 ### 4.2 Pin table
 | Signal | XIAO pin | GPIO | Connects to | Direction |
@@ -103,7 +119,7 @@ Figure 1 shows the parts and how they connect.
 | +3.3V | 3V3 | - | J5 pin 2 (microphone), J1 pin 1 (motor), C1 | Power |
 | GND | GND | - | All parts, microphone L/R on J4 pin 3 | Power |
 
-*Table 4. Pin table. D2 (GPIO3) is not used, because it is a strapping pin: the chip reads it when it starts.*
+*Table 5. Pin table. D2 (GPIO3) is not used, because it is a strapping pin: the chip reads it when it starts.*
 
 ### 4.3 Power
 The battery goes from J2 to SW2, and then over J3 with two wires to the BAT pads under the XIAO. The XIAO makes 3.3 V from it for the microphone and the motor.
@@ -111,6 +127,8 @@ The battery goes from J2 to SW2, and then over J3 with two wires to the BAT pads
 Two things follow from this design:
 - The battery only charges when SW2 is on.
 - SW2 does not turn the wristband off when a USB cable is connected.
+
+**Decision:** I keep this design for PCB v1.1. The user must leave the switch on while charging, and I put this in the user instructions. Reason: changing the circuit just before the order gives a risk of new mistakes. In a next version, the battery should also charge when the switch is off.
 
 ### 4.4 Schematic and PCB
 The board has 2 layers and is 40 x 30 mm. It is based on the template esphome-xiao-base by 0rax (CERN-OHL-S-2.0). The full schematic is in `pcb/release-v1.1/Schematic_v1.1.pdf`.
@@ -128,7 +146,7 @@ The board has 2 layers and is 40 x 30 mm. It is based on the template esphome-xi
 | v1.0 | 15 December 2026 | First complete board | - |
 | v1.1 | 22 December 2026 | C1 added next to the motor | The motor, the XIAO and the microphone share the 3.3 V line |
 
-*Table 5. PCB versions.*
+*Table 6. PCB versions.*
 
 Check of v1.1 in KiCad: ERC 0 errors, DRC 0 errors, 0 unconnected pads.
 
@@ -150,7 +168,7 @@ Figure 4 shows these steps.
 
 *Figure 4. Flowchart of the smoke alarm detection.*
 
-**Why FFT:** I compared FFT with the Goertzel method. Both gave the same result on my 10 test sounds. Goertzel only looks at chosen frequencies. The tone of a doorbell is not known before learning (R5), so I need all frequencies. That is why I chose FFT.
+**Why FFT:** FFT and the Goertzel method were compared. Both gave the same result on the 10 test sounds. Goertzel only looks at chosen frequencies. The tone of a doorbell is not known before learning (R5), so all frequencies are needed. That is why I chose FFT.
 
 **Values after the first tests on the computer:**
 
@@ -161,14 +179,18 @@ Figure 4 shows these steps.
 | Short pause | 0.5 s ± 10 % | 0.2 to 0.6 s |
 | Long pause | 1.5 s ± 10 % | At least 1.2 s |
 
-*Table 6. Tone and T3 pattern. The sources are in section 2.2 of the Analysis and Advice document.*
+*Table 7. Tone and T3 pattern. The sources are in section 2.2 of the Analysis and Advice document.*
 
-The software limits are wider than the pattern, because echo in a room makes a beep longer and a pause shorter. My first limits were 0.4 to 0.6 s for the beep and the short pause. The first version missed one group of beeps in a recording from a small room, because one beep was too soft. I lowered the loudness limit, but then the software also heard more echo. That is why I made the time limits wider too. Tones shorter than 0.2 s are ignored, because they are often echo. The limits can change again after tests with the real microphone.
+The software limits are wider than the pattern, because echo in a room makes a beep longer and a pause shorter. The first limits were 0.4 to 0.6 s for the beep and the short pause. The first version missed one group of beeps in a recording from a small room, because one beep was too soft. A lower loudness limit also picked up more echo. That is why the time limits were made wider too. Tones shorter than 0.2 s are ignored, because they are often echo. The limits can change again after tests with the real microphone.
+
+The loudness limit is now 100 (the average level of a 16-bit sound block). Quieter sound is not checked for the alarm tone. The final limit must be measured with the real microphone.
 
 **Risk:** the European standard does not require the T3 pattern, so some alarms can have a different rhythm. I want to record a real alarm in the Netherlands and test it.
 
 ### 5.2 States
 The wristband has one button. A short press stops a vibration. Holding it for 3 seconds starts the learn state.
+
+Only a button press that starts during the alarm stops it. A button that was already pressed before the alarm does nothing when it is released. Reason: the user must notice the alarm first.
 
 | State | What the wristband does | Next state |
 |---|---|---|
@@ -179,7 +201,9 @@ The wristband has one button. A short press stops a vibration. Holding it for 3 
 | Learning | Starts after holding the button for 3 seconds. One short vibration: "I am listening". The user plays the doorbell. Two short vibrations: "I learned it". No doorbell within 15 seconds: three short vibrations, "it did not work". | Listening. If the smoke alarm sounds, it goes to Alarm. |
 | Doorbell | Two short vibrations. | Listening |
 
-*Table 7. States of the software.*
+*Table 8. States of the software.*
+
+From every state, switching SW2 off goes to Off (when no USB cable is connected).
 
 **Why the alarm does not stop by itself:** a sleeping person may not wake up from the first vibration.
 
@@ -189,15 +213,58 @@ The wristband has one button. A short press stops a vibration. Holding it for 3 
 
 *Figure 5. State diagram of the software.*
 
-### 5.3 Crying baby (Could)
+### 5.3 Learning a doorbell (R5)
+The software saves a "fingerprint" of the doorbell: how strong each frequency is in 0.5 s of sound. Later it compares the last 0.5 s of sound with this fingerprint. If the similarity is 0.85 or more, it is the learned doorbell. The learned doorbell is saved in the flash memory of the ESP32, so it stays after switching off.
+
+A sound may only be learned when all these points are true:
+- It starts suddenly.
+- It stays the same for 0.5 s.
+- It has a strong tone.
+- It is not the smoke alarm tone.
+
+The learn state stops after 15 seconds. The old doorbell stays until a new one is learned. After learning, doorbells are ignored for 3 seconds, so the rest of the same ring does not count as a new ring.
+
+| Value | Limit in the software |
+|---|---|
+| Length of the fingerprint | 0.5 s |
+| Lowest frequency used | 250 Hz |
+| Similarity to recognise the doorbell | At least 0.85 |
+| Loudness to learn a sound | Above 80 |
+| Sudden start | At least 4 times louder than the background |
+| Same sound for 0.5 s (stability) | At least 0.86 |
+| Strong tone | At least 0.45 |
+| Loudness to recognise the doorbell | Above 30 |
+| Time to learn | 15 s |
+| Ignore time after learning | 3 s |
+
+*Table 9. Values for learning a doorbell. Similarity, stability and strong tone are numbers from 0 to 1.*
+
+Known limits:
+- The wristband can learn one doorbell only.
+- A doorbell with a tone in the smoke alarm range (2.9 to 3.5 kHz) cannot be learned.
+
+### 5.4 Crying baby (Could)
 TODO: only after R1 to R4 work.
 
 ---
 
 ## 6. Case design
-**Strap:** a standard 20 mm watch strap with spring bars. It is strong and comfortable, and I only have to print the case. The case needs lugs (the parts that hold the spring bars).
+**Strap:** a standard 20 mm watch strap with spring bars, so I only have to print the case. The case needs lugs (the parts that hold the spring bars).
 
-TODO: place of the sound hole, USB-C, button and switch. The size follows after I measure the real parts.
+**First concept:** the case is 45 x 35.4 x 25 mm, without the strap lugs. It has five printed parts: base, lid, button, switch cap and motor cup. The lid closes with three M2 screws through the holes in the PCB. Figure 6 shows the parts.
+
+| Part of the case | Choice | Reason |
+|---|---|---|
+| Vibration motor | In a cup against the skin | The user must feel the vibration. |
+| Sound hole | On top | The microphone module takes sound from the side with its pins. |
+| USB-C | At the side | Charging |
+| LEARN button | 0.7 mm below the surface | Against accidental presses |
+
+*Table 10. Choices in the case.*
+
+![3D parts of the wristband](../media/2026-12-23_wristband-3d-parts-crop.png)
+
+*Figure 6. First 3D concept of the wristband, all parts (from the interactive 3D page).*
 
 ---
 
@@ -206,3 +273,14 @@ TODO: place of the sound hole, USB-C, button and switch. The size follows after 
 - The slide switch SK-12D07 is a different model than SW2 on the PCB. Its pin distance and current rating must be checked. If it does not fit, it is connected with wires.
 - The pin order and the real size of the microphone module must be checked.
 - The exact pattern of most smoke alarms in the Netherlands is not in the manuals. I need real recordings.
+- The doorbell learning must be tested with the real microphone and a real doorbell.
+- Saving the learned doorbell in flash memory is not tested on a real board yet.
+- The sizes of the battery, microphone module, slide switch and capacitor in the case are estimates. I measure the real parts before I print the final case.
+- Six hours is the goal for this prototype. A full night is about 8 hours, so a real product needs a bigger battery or less power.
+
+---
+
+## 8. Use of GenAI
+GenAI tools helped me with structure, language and grammar, with first drafts and with finding sources. The decisions are mine. The software, tests, 3D case and 3D page were also made with GenAI tools; the Realisation document shows this in detail.
+
+**TODO (Alperen):** read and correct this document, then add: I checked the content.

@@ -8,10 +8,16 @@ A wristband that vibrates when it hears a smoke alarm, for deaf and hard-of-hear
 | Student number | 6024483 |
 | Project | Start semester final project (Passion Challenge, individual) |
 | Learning outcome | LO2: Creating professional IT products (Analyse and Advise) |
-| Date | December 2026 |
 | Status | Draft |
 
-> **Draft:** text marked **TODO (Alperen)** is still open. I fill it in with my own decisions. Sources marked *(to check)* I still open and read before the final version.
+| Version | Date | What changed |
+|---|---|---|
+| 0.1 | 17 December 2026 | First draft |
+| 0.2 | 22 December 2026 | Numbers for testing the requirements, my own weights and the choice of project idea |
+| 0.3 | 23 December 2026 | Parts, battery estimate, PCB status and planning updated |
+| 0.4 | 23 December 2026 | Own scores for the project ideas (section 2.4). Requirement types and test numbers, earlier battery estimate, risks, ethics and use of GenAI added |
+
+> **Draft:** sources marked *(to check)* I still open and read before the final version. Text marked **TODO** is still open.
 
 ## Contents
 1. Project description
@@ -19,20 +25,32 @@ A wristband that vibrates when it hears a smoke alarm, for deaf and hard-of-hear
 3. Requirements
 4. Proposed solution
 5. Planning
-6. Sources
+6. Risks
+7. Ethics and impact
+8. Use of GenAI
+9. Sources
 
 ## Terms and abbreviations
 | Term | Meaning |
 |---|---|
+| ANSI | American National Standards Institute. |
+| APA | American Psychological Association. APA 7 is the style for my sources. |
+| CERN-OHL-S | CERN Open Hardware Licence, Strongly reciprocal version. |
 | DOT | Development Oriented Triangulation: the Fontys research framework with five strategies (Library, Field, Lab, Showroom, Workshop). |
+| EU | European Union. |
+| LO2 | Learning outcome 2: Creating professional IT products. |
+| MOSFET | Metal-Oxide-Semiconductor Field-Effect Transistor: a type of transistor. |
 | MoSCoW | Priority labels: Must, Should, Could, Won't (this time). |
 | PCB | Printed Circuit Board. |
 | Carrier PCB | My own small PCB. The microcontroller board and the other parts are soldered onto it. |
 | GPIO | General Purpose Input/Output: a pin of the microcontroller that the code can read or switch. |
 | I2S | Inter-IC Sound: a digital connection for audio between a microphone and a microcontroller. |
 | FFT | Fast Fourier Transform: a calculation that shows which frequencies are in a sound. |
+| GenAI | Generative artificial intelligence: tools that make text, code or models from a prompt. |
+| TICT | Technology Impact Cycle Tool: questions about the effect of technology on people and society. |
 | T3 pattern | Temporal-3: the rhythm of many smoke alarms (three beeps, then a pause). |
 | LiPo | Lithium polymer battery (3.7 V). |
+| USB-C | Universal Serial Bus, type C: the plug for charging and programming. |
 | JST-PH | A small 2-pin plug, often used on LiPo batteries. |
 | ERC / DRC | Electrical Rules Check / Design Rules Check: automatic checks in KiCad for the schematic and the board. |
 
@@ -78,7 +96,7 @@ I do not know a deaf person. Hearing people can also test the product, because t
 - A phone app, Wi-Fi and Bluetooth.
 - A display.
 - A waterproof case.
-- A safety certification. The wristband is a prototype. It does not replace a certified alarm system.
+- A safety certification (see section 7).
 
 ### 1.5 What I want to learn
 - Embedded C/C++ on a microcontroller.
@@ -123,14 +141,14 @@ Table 3 compares products and open projects with the same goal.
 - A common method: a band-pass filter around the tone, then a check of the on/off pattern over time.
 - Clothing noise on the wrist is short and spread over many frequencies. A smoke alarm is a narrow, steady tone. So signal processing in C/C++ can separate them: filter, FFT, tone check, pattern check. Machine Learning is only needed for complex sounds like a baby crying. (To check in the sources.)
 - The T3 pattern comes from the American standard ANSI S3.41 (U.S. Consumer Product Safety Commission, 2004).
-- The European standard EN 14604 does **not** require T3. It sets the sound output, not the type of signal. The tone is at most 3500 Hz (Storesund & Glansberg, 2019). I read about these standards in reports, because the standards themselves are not free.
+- The European standard EN 14604 does **not** require T3. It sets the sound output, not the type of signal. The tone is at most 3500 Hz (Storesund & Glansberg, 2019). This information comes from reports, because the standards themselves are not free. I still have to read these reports *(to check)*.
 - So not every alarm in the Netherlands has the exact T3 timing. The X-Sense SD11 follows it exactly. The Kidde 2030-DSR and the FireAngel ST-620 manuals describe groups of three beeps, but do not give the full timing.
 
 ### 2.3 Technical exploration
 **Hardware**
 - The XIAO ESP32-S3 is 21 x 17.8 mm. It has an ESP32-S3 chip and a LiPo charger on the board.
 - A coin vibration motor needs about 60 to 120 mA. A GPIO pin cannot give this, so I need a transistor driver.
-- Battery life (my own rough calculation, to measure): always listening at 50 to 65 mA with a 200 mAh battery gives about 3 to 4 hours. This is a known limitation of the prototype.
+- Battery life (my own rough estimate): always listening at 30 to 50 mA with a 350 mAh battery gives about 7 to 11 hours. An earlier estimate of 50 to 65 mA gives only about 5.5 to 7 hours, so R3 (6 hours) is not certain. The real current is not measured yet. Six hours is the goal for this prototype. A full night is about 8 hours, so a real product needs a bigger battery or less power.
 
 **PCB**
 - Others needed several board versions. TinyWATCH S3, for example, had three prototypes.
@@ -146,36 +164,38 @@ Table 3 compares products and open projects with the same goal.
 ### 2.4 Choice of project idea
 I compared two ideas: idea 5, a tremor meter for Parkinson's disease, and idea 6, a sound alert wristband (Table 4). I chose idea 6.
 
-The weights are my own (1 = not important, 5 = very important). The total is weight x score, added for all criteria.
+The weights and scores are my own (weights: 1 = not important, 5 = very important). The total is weight x score, added for all criteria. I gave these scores on 23 December, when I was already working on idea 6. An earlier draft had other scores, with a higher total for idea 5. So the table explains my choice, but it is not neutral proof.
 
 | Criterion | Weight | Idea 5: Tremor meter | Idea 6: Sound wristband |
 |---|---|---|---|
-| Hard embedded learning | 5 | 4 | 5 |
-| Parts easy to get | 4 | 5 | 3 |
-| Easy to test | 4 | 5 | 4 |
-| Risk (done in 3 weeks?) | 3 | 5 | 3 |
-| Innovation and impact | 5 | 4 | 5 |
-| Access to real users | 3 | 3 | 3 |
-| **Total (weight x score)** | | **104** | **96** |
+| Hard embedded learning | 5 | 5 | 5 |
+| Parts easy to get | 4 | 3 | 5 |
+| Easy to test | 4 | 2 | 4 |
+| Risk (done in 3 weeks?) | 3 | 4 | 4 |
+| Innovation and impact | 5 | 5 | 3 |
+| Access to real users | 3 | 1 | 3 |
+| **Total (weight x score)** | | **85** | **97** |
 
 *Table 4. Comparison of idea 5 and idea 6 (scores 1 to 5).*
 
-**Conclusion:** the tremor meter has a higher total, because its parts are easier to get and it has less risk. I still chose the sound wristband. It is better on the two criteria that are most important to me: hard embedded learning, and innovation and impact. It also combines a microphone, signal processing in C/C++, a vibration motor, a battery and my own PCB in one product. I accept the extra risk. To keep it small, the smoke alarm is the first goal and the other sounds come later.
+**Conclusion:** the sound wristband has the higher total. Its parts are easier to get, it is easier to test, and I can reach users more easily. The tremor meter scores higher on innovation and impact. Both ideas score the same on hard embedded learning and on risk. The wristband also combines a microphone, signal processing in C/C++, a vibration motor, a battery and my own PCB in one product. To keep the risk small, the smoke alarm is the first goal and the other sounds come later.
 
 ---
 
 ## 3. Requirements
-The requirements come from my approved Passion Challenge proposal (Table 5). The last column says how I will test each requirement.
+The requirements come from my approved Passion Challenge proposal (Table 5). The last column says how I will test each requirement. The test numbers follow the requirements: T1 tests R1, up to T7 for R7. The tests are in the Validation document.
 
-| ID | Requirement | MoSCoW | How will I validate it? |
-|---|---|---|---|
-| R1 | The wristband recognises a smoke alarm (T3 pattern) and vibrates. | Must | I play a T3 smoke alarm sound 10 times from 3 metres. The wristband vibrates within 6 seconds after the first beep, at least 9 out of 10 times. |
-| R2 | The wristband does not vibrate on normal sounds and movement. | Must | I test 30 minutes: 10 minutes of talking, 10 minutes of music and 10 minutes of arm movement. There is at most 1 false vibration in total. |
-| R3 | The wristband works on a battery, on the wrist. | Must | I charge the battery fully and let the wristband listen all the time. It works at least 6 hours on one charge. |
-| R4 | The user can switch the wristband on and off. | Must | On battery power, without USB, I switch it on and off 10 times. Each time it listens within 5 seconds after switching on. When it is off, it does not vibrate on the alarm sound. |
-| R5 | The user can teach it a doorbell sound with a button. | Should | I press the button and play the doorbell once, so the wristband learns it. Then I play the doorbell 10 times from 3 metres. The wristband vibrates within 3 seconds, at least 8 out of 10 times. The vibration is different from the smoke alarm vibration. |
-| R6 | The electronics sit on my own carrier PCB, designed in KiCad. | Should | The board passes ERC and DRC. On the soldered board, power, motor, button and microphone all work. |
-| R7 | It recognises a baby crying with TinyML (Machine Learning on a microcontroller). | Could | I play 10 recordings of a crying baby. The wristband vibrates on at least 7 of them. |
+A functional requirement says what the wristband does, a non-functional requirement says how well it does it, and a constraint limits how I build it.
+
+| ID | Type | Requirement | MoSCoW | How will I validate it? |
+|---|---|---|---|---|
+| R1 | Functional | The wristband recognises a smoke alarm (T3 pattern) and vibrates. | Must | I play a T3 smoke alarm sound 10 times from 3 metres. The wristband vibrates within 6 seconds after the first beep, at least 9 out of 10 times. |
+| R2 | Non-functional (reliability) | The wristband does not vibrate on normal sounds and movement. | Must | I test 30 minutes: 10 minutes of talking, 10 minutes of music and 10 minutes of arm movement. There is at most 1 false vibration in total. |
+| R3 | Non-functional (battery life) | The wristband works on a battery, on the wrist. | Must | I charge the battery fully and let the wristband listen all the time. It works at least 6 hours on one charge. |
+| R4 | Functional | The user can switch the wristband on and off. | Must | On battery power, without USB, I switch it on and off 10 times. Each time it listens within 5 seconds after switching on. When it is off, it does not vibrate on the alarm sound. |
+| R5 | Functional | The user can teach it a doorbell sound with a button. | Should | I press the button and play the doorbell once, so the wristband learns it. Then I play the doorbell 10 times from 3 metres. The wristband vibrates within 3 seconds, at least 8 out of 10 times. The vibration is different from the smoke alarm vibration. |
+| R6 | Constraint | The electronics sit on my own carrier PCB, designed in KiCad. | Should | The board passes ERC and DRC. On the soldered board, power, motor, button and microphone all work. |
+| R7 | Functional | It recognises a baby crying with TinyML (Machine Learning on a microcontroller). | Could | I play 10 recordings of a crying baby. The wristband vibrates on at least 7 of them. |
 
 *Table 5. Requirements (MoSCoW).*
 
@@ -186,7 +206,7 @@ The requirements come from my approved Passion Challenge proposal (Table 5). The
 ### 4.1 Solution direction
 I build one wristband with everything inside (design A). Figure 1 shows the parts and how they connect. Table 6 lists the parts.
 
-![Figure 1](block_diagram)
+![Block diagram](figures/block_diagram.png)
 
 *Figure 1. Block diagram of the wristband.*
 
@@ -194,12 +214,13 @@ I build one wristband with everything inside (design A). Figure 1 shows the part
 |---|---|---|
 | Microcontroller | Seeed XIAO ESP32-S3 (no headers, not Sense), soldered flat on the carrier | Runs the C/C++ code. Charges the battery over USB-C. |
 | Microphone | INMP441 (I2S, digital), on 6 short wires | Listens. Sits behind the sound hole of the case. |
-| Vibration | 3 V coin motor with a BC337 transistor and a 1N4148 diode | Warns the user. The diode protects the transistor from the motor's voltage spike. |
-| Input | 6 x 6 mm button ("learn") and slide switch (on/off) | Learn a doorbell. Switch the battery. |
-| Power | LiPo 3.7 V with a JST-PH plug | Battery. |
-| Carrier PCB | My own 2-layer board, 40 x 30 mm, made by JLCPCB | Connects all parts. |
+| Vibration | 3 V coin motor (10 x 2.7 mm, max 100 mA) with a BC337 transistor and a 1N4148 diode | Warns the user. The diode protects the transistor from the motor's voltage spike. |
+| Input | 6 x 6 mm button ("learn") and SK-12D07 slide switch (on/off), on the PCB if it fits, otherwise connected with wires | Learn a doorbell. Switch the battery. |
+| Power | LiPo 3.7 V, 350 mAh, with a JST-PH plug | Battery. |
+| Capacitor | C1, 47 µF, next to the motor connector | Keeps the 3.3 V stable when the motor starts. |
+| Carrier PCB | My own 2-layer board, 40 x 30 mm, version 1.1, to be made by JLCPCB (not ordered yet) | Connects all parts. |
 | Case | 3D printed, with a strap | Holds the parts on the wrist. |
-| Software | C/C++ (Arduino or ESP-IDF): I2S input, FFT, tone and T3 pattern check | Recognises the alarm. |
+| Software | C/C++ with the Arduino framework (PlatformIO): I2S input, FFT, tone and T3 pattern check | Recognises the alarm. |
 
 *Table 6. Parts of the proposed solution.*
 
@@ -223,16 +244,21 @@ Table 7 shows the options I compared and my advice for each choice.
 ---
 
 ## 5. Planning
-Hand-in: Friday 22 January 2027, 16:00. Christmas break: 21 December 2026 to 3 January 2027. Table 8 shows the planning in the five LO2 activities. The dates after the break come from my plan v0.1 (`Plan_PCB_and_C-Cpp_AlperenCan.pdf`).
+Hand-in: Friday 22 January 2027, 16:00. Christmas break: 21 December 2026 to 3 January 2027. Table 8 shows the planning in the five LO2 activities. It shows what is done and what is still planned on 23 December 2026. It replaces the dates in my plan v0.1 (`Plan_PCB_and_C-Cpp_AlperenCan.pdf`).
 
 | Activity | What | When | Result |
 |---|---|---|---|
 | Analyse | Project idea, existing products, smoke alarm research, hardware research | 13 to 15 Dec 2026 | Done: research notes, this document |
 | Advise | Choices for layout, method, board, microphone, motor driver, PCB maker | 13 to 16 Dec 2026 | Done: section 4.2 |
-| Design | Schematic and PCB in KiCad, design review v1.0, Gerber files | 14 to 16 Dec 2026 | Done: PCB v1.0. To do: software design, case design |
-| Realise | Solder and test the board, C/C++ for sound input, smoke alarm pattern, doorbell, 3D-printed case | 4 to 18 Jan 2027 | Planned |
-| Validate | Test the requirements of section 3, write the test report | 18 to 19 Jan 2027 | Planned |
-| Portfolio | Documents as PDF, evidence | 19 to 21 Jan 2027 | Planned |
+| Design | Schematic and PCB in KiCad, design reviews, Gerber files, Design document, first 3D case concept | 14 to 23 Dec 2026 | Done: PCB v1.1 (C1 added, 22 Dec), draft Design document. To do: final case design |
+| Realise | Alarm detection and first doorbell learning, tested with sound files on my computer | 22 to 23 Dec 2026 | Done on the computer. Not tested on a board yet |
+| Realise | Order parts: small parts and microphone | 22 Dec 2026 | Done: ordered |
+| Realise | Order PCB v1.1 | 27 to 28 Dec 2026 | Planned |
+| Realise | Order the XIAO ESP32-S3 and the battery | 2 to 3 Jan 2027 | Planned |
+| Realise | Work at school: solder and test the board, software on the ESP32, 3D-printed case | After 4 Jan 2027 | Planned |
+| Validate | Test the requirements of section 3, demo | 11 to 17 Jan 2027 | Planned |
+| Portfolio | Realisation and Validation documents | 18 to 21 Jan 2027 | Planned |
+| Portfolio | Hand-in | 22 Jan 2027, 16:00 | Planned |
 
 *Table 8. Planning.*
 
@@ -240,7 +266,39 @@ Every Friday I compare this plan with what really happened.
 
 ---
 
-## 6. Sources
+## 6. Risks
+Table 9 shows the main risks of the project.
+
+| Risk | Chance | Effect | What I do about it |
+|---|---|---|---|
+| A smoke alarm is missed | Medium | High: the user is not warned | Time limits made wider after a missed group. Test a real alarm. |
+| False alarm | Medium | Medium: the user may stop wearing it | Check the tone and the T3 pattern. Test R2. |
+| Battery lasts less than 6 hours | Medium | High: no warning later in the night | Measure the current. If needed, use less power or a bigger battery. |
+| LiPo damage or wrong polarity | Low | High: broken board or fire | + and - are marked on the PCB. Check the plug before connecting. |
+| PCB is late or wrong | Medium | Medium: no own board | ERC, DRC and design review. R6 is a Should. Keep a version with wires as backup. |
+| Microphone too soft at 3 metres | Medium | High: R1 fails | Measure the loudness with the real microphone and set the limit. |
+| No contact with a deaf user | High | Medium: the design may not fit the user | Hearing people test the vibration. Say clearly that no deaf user tested it. |
+| Limited time | High | High: not all requirements work | Smoke alarm first, then doorbell, then baby crying. |
+
+*Table 9. Risks.*
+
+---
+
+## 7. Ethics and impact
+The sound is processed on the wristband. No recordings are saved or sent; only a fingerprint of the learned doorbell (numbers about its frequencies) is saved. A missed smoke alarm can be dangerous. The wristband is a prototype, not a certified product, and it must not be the only warning. It is not tested with deaf or hard-of-hearing users. A damaged LiPo battery can catch fire. The old battery and electronics are electronic waste and do not belong in the normal bin.
+
+**TODO (Alperen):** do the TICT Quick Scan.
+
+---
+
+## 8. Use of GenAI
+GenAI tools helped me with structure, language and grammar, with first drafts and with finding sources. The decisions are mine. The software, tests, 3D case and 3D page were also made with GenAI tools; the Realisation document shows this in detail.
+
+**TODO (Alperen):** read and correct this document, then add: I checked the content.
+
+---
+
+## 9. Sources
 APA 7. Sources marked *(to check)* I still open and read.
 
 Kidde. (n.d.). *Photoelectric smoke alarm with hush: User guide, model 2030-DSR*. https://brandpreventiewinkel.nl/wp-content/uploads/2025/06/2030-DSR-User-Guide_tcm512-218505.pdf *(to check)*

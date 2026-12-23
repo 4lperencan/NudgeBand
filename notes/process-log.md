@@ -297,7 +297,7 @@ I accepted this first MoSCoW split:
 **Smoke alarm standards and design diagrams**
 - The European standard EN 14604 does not require the T3 pattern. It only sets the sound output, with a tone of at most 3500 Hz (Storesund & Glansberg, 2019). T3 comes from the American standard ANSI S3.41.
 - Two alarms with a published tone are between 2.9 and 3.5 kHz (X-Sense SD11, Kidde 2030-DSR). This is the first range for the tone check.
-- First time limits in the software: beep and short pause 0.4 to 0.6 s, long pause 1.2 to 1.8 s. I change them after tests.
+- First time limits in the software: beep and short pause 0.4 to 0.6 s, long pause 1.2 to 1.8 s. They can change after tests.
 - Possible test sound: "Smoke alarm.wav" by jess90 on Freesound (CC0, free to use): https://freesound.org/people/jess90/sounds/680073/
 - The design document now has a block diagram, a flowchart and a state diagram (`docs/figures`).
 - The sources are in the document. I still have to open and read them.
@@ -309,7 +309,7 @@ I accepted this first MoSCoW split:
 **Alarm detection on the computer: start**
 - Plan: write the detection part first in plain C++ on my Mac and test it with sound files. Later the same code goes to the ESP32. Reason: the microphone is not here yet, and this is the hardest part of the project.
 - Test sound: `code/alarm-detector/samples/smoke-alarm.wav` ("Smoke alarm.wav" by jess90, Freesound, CC0). Mono, 16 bit, 22050 Hz, about 32 seconds.
-- Measured in the file: tone about 3316 Hz, beeps about 0.5 s, long pause about 1.5 s. This is a T3 pattern inside my limits.
+- Measured in the file: tone about 3316 Hz, beeps about 0.5 s, long pause about 1.5 s. This is a T3 pattern inside the limits.
 - Step 1 works: the program (`code/alarm-detector/sound.cpp`) reads the WAV file. Output: 22050 Hz, 712000 samples, 32.29 s, highest value 8261. These are the expected values.
 - Step 2 works: the program splits the sound into blocks of 512 samples (about 0.02 s) and measures how loud each block is. Limit: 1000. It finds 24 beeps in the test sound: always 3 beeps, then a long pause.
 - Problem: this step only looks at loudness, so speech also counts as a beep. Next step: check the tone (2.9 to 3.5 kHz).
@@ -348,7 +348,7 @@ I accepted this first MoSCoW split:
 | truck (tone about 1030 Hz) | 0 | 0 | OK |
 
 - Why the group was missed: the third beep was softer (loudness 630 to 980) than the limit of 1000.
-- A lower limit alone makes it worse: with a limit of 500 the first smoke alarm gives 0 alarms. The echo then makes the beeps longer and the pauses shorter than my time limits.
+- A lower limit alone makes it worse: with a limit of 500 the first smoke alarm gives 0 alarms. The echo then makes the beeps longer and the pauses shorter than the time limits.
 - Planned fix: loudness limit 300, beep 0.4 to 0.8 s, short pause 0.2 to 0.6 s, and ignore tones shorter than 0.2 s (echo). In a trial this finds all complete groups of the three smoke alarms and gives 0 alarms on the seven other sounds, with every loudness limit from 50 to 700.
 - The new values are chosen with these same recordings. New recordings must show that they are good.
 
@@ -375,7 +375,7 @@ I accepted this first MoSCoW split:
 - `sound.cpp` now tests all 10 sounds in one run. Result: 10 of 10 passed, with the same detections as before.
 - Speed test for the ESP32: `code/firmware` (PlatformIO). It makes its own alarm sound, so it needs no microphone. It compiles for the ESP32 board and for the XIAO. Not tested on a real board yet.
 - One block takes 23.22 ms. The calculation must be faster than that.
-- Compared FFT and Goertzel: `notes/research-fft-goertzel.md`. Both give the same result on all test sounds. Goertzel is not faster here, because the alarm range has 14 frequency steps. Advice: FFT, because the doorbell (R5) needs all frequencies. 
+- FFT and Goertzel were compared: `notes/research-fft-goertzel.md`. Both give the same result on all test sounds. Goertzel is not faster here, because the alarm range has 14 frequency steps. Advice: FFT, because the doorbell (R5) needs all frequencies. 
 - Decision: FFT. The new files are `code/alarm-detector/fft.h` and `fft.cpp`. Test: 10 of 10 sounds passed, with the same alarm times as before. The code compiles for the ESP32 board and the XIAO. The speed on a real board is not measured yet.
 
 **Doorbell learning (R5): first version on the computer**
@@ -389,3 +389,61 @@ I accepted this first MoSCoW split:
 **GitHub**
 - Publishing failed, because the 3D models in the KiCad library were only Git LFS links without content.
 - These models and the build files are now in `.gitignore`. They are not needed for the PCB.
+
+**Decision: charging**
+- I keep the design for PCB v1.1: the battery only charges when SW2 is on. The user must leave the switch on while charging, and I put this in the user instructions.
+- Reason: changing the circuit just before the order gives a risk of new mistakes.
+- The other option was to change the circuit before the order. In a next version, the battery should also charge when the switch is off.
+
+**Wristband states in code**
+- Files: `code/alarm-detector/wristband.h`, `wristband.cpp` and `wristband_test.cpp`.
+- The code has the states Listening, Alarm, Muted, Learning and Doorbell from the design.
+- It runs on the computer and compiles for the ESP32 board and the XIAO. It uses about 19 % of the RAM.
+- Firmware with the microphone: `code/firmware/src/main.cpp`.
+- Not tested on a real board.
+
+**Mistakes found and fixed**
+
+| Problem | Solution |
+|---|---|
+| Muting made a large temporary object on the small stack of the ESP32. It could crash. | Reset function without a new object. |
+| Releasing a button that was pressed before the alarm muted the alarm. | Only a press that starts during the alarm mutes. |
+| Learning could go on without end with a constant 3 kHz tone. | It always stops after 15 s. |
+| The rest of the same ring counted as a new ring. | Doorbells are ignored for 3 s after learning. |
+| A failed learning deleted the old doorbell. | The old one stays until a new one is learned. |
+| Speech, people talking and music could be learned as a doorbell. | The sound must start suddenly, stay the same for 0.5 s and have one strong tone. |
+
+**How often a sound was wrongly learned, before and after**
+
+| Sound | Before | After |
+|---|---|---|
+| Speech | 18 of 18 | 0 of 18 |
+| Crowd | 375 of 375 | 0 of 375 |
+| Music | 291 of 299 | 1 of 299 |
+| Three doorbells | 11 of 11 | 11 of 11 |
+
+**Test results**
+- Smoke alarm 10 of 10, wristband 15 of 15, doorbell 59 of 60.
+- The failed test: the electronic doorbell at 10 % volume is too soft for the limit.
+- Loudness limits are now lower (smoke alarm 100, doorbell 30), because the microphone gives low values at 3 m.
+- The final limits need measurements with the real microphone.
+
+**Case**
+- The LEARN button is now 0.7 mm below the surface and the switch does not stick out, so it is harder to press by accident during sleep.
+- Wider USB-C opening, 0.45 mm space around the battery.
+- In the first version the switch cap did not touch the switch. This is fixed.
+- Size stays 45 x 35.4 x 25 mm.
+
+**The learned doorbell stays after switching off**
+- Problem: the learned doorbell was only in the RAM, so it was gone after switching off.
+- Solution: the firmware saves it in the flash memory of the ESP32 and loads it at the start. Damaged data is rejected.
+- Test on the computer: wristband 19 of 19 (four new tests). The saving itself is not tested on a real board yet.
+
+**GenAI use**
+- From now on, the use of GenAI for the software, the tests, the 3D case and the 3D web page is described in `docs/Realisation_AlperenCan.md`. This also covers the entries about these parts from 22 and 23 December.
+
+**Project idea: own scores**
+- I scored both ideas again myself, with the same weights. Result: tremor meter 85, sound wristband 97. The draft of 22 December had 104 and 96.
+- I gave these scores after the project had started, so the table is not neutral proof. The documents say this.
+- I ran the smoke alarm test in CLion with the FFT version: 10 of 10 passed.
+- I ran the other two test programs in CLion: wristband_test 19 of 19, doorbell_test 59 of 60 (known FAIL: electronic doorbell at 10 % volume).

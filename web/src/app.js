@@ -160,8 +160,8 @@ function micWires() {
 
 const scrG = part('screws', -34), sz = zup(scrG);
 for (const [x, y] of [[17.5, 12.5], [17.5, -12.5], [-17.5, -12.5]]) {
-  add(sz, cyl(1.85, 1.3, 32), steel, x, y, 1.3); add(sz, cyl(0.98, 14, 20), steel, x, y, 8.9);
-  add(sz, new T.CylinderGeometry(0.85, 0.85, 0.2, 6).rotateX(Math.PI / 2), black, x, y, 0.62);
+  add(sz, cyl(1.85, 1.3, 32), steel, x, y, 0.95); add(sz, cyl(0.98, 14, 20), steel, x, y, 8.55);
+  add(sz, new T.CylinderGeometry(0.85, 0.85, 0.2, 6).rotateX(Math.PI / 2), black, x, y, 0.27);
 }
 
 const strapG = part('strap', 0), tz = zup(strapG);
@@ -238,9 +238,9 @@ $('spread').oninput = e => { spreadTo = e.target.value / 100; dirty(); };
 cv.addEventListener('pointerdown', () => { fly = null; });
 
 const marks = {
-  worn: [['Sound hole', [-9.5, 22.8, -3.5], 'lid', -1, -90], ['LEARN button', [-10.4, 23.6, 11], 'button', -1, 40], ['Power switch', [8.5, 23.6, -11], 'slider', 1, -70], ['USB-C charging', [-22.5, 13.7, -3.5], 'base', -1, 0], ['20 mm strap', [8, -14, 33.4], 'strap', 1, 40]],
+  worn: [['Sound hole', [-9.5, 22.8, -3.5], 'lid', -1, -90], ['LEARN button', [-10.4, 22.1, 11], 'button', -1, 40], ['Power switch', [8.5, 22.6, -11], 'slider', 1, -70], ['USB-C charging', [-21.7, 13.7, -3.5], 'base', -1, 0], ['20 mm strap', [8, -14, 33.4], 'strap', 1, 40]],
   inside: [['Microphone', [-9.5, 20.9, -3.5], 'mic', -1, -80], ['XIAO ESP32-S3', [-15, 12, 5], 'pcb', -1, 60], ['Own PCB v1.1', [2, 11, 14.5], 'pcb', 1, 30], ['Battery', [10, 5, 10], 'battery', 1, 90], ['Motor driver', [10, 17, 0], 'pcb', 1, -60]],
-  apart: [['Button and switch cap', [8.5, 23, -11], 'slider', 1, 0], ['Lid with sound hole', [22, 18, 0], 'lid', 1, 0], ['INMP441 microphone', [-16.5, 20, -3.5], 'mic', -1, 0], ['XIAO ESP32-S3', [-20, 12, 5], 'pcb', -1, 24], ['PCB v1.1', [20, 10, 6], 'pcb', 1, 0], ['Battery, 350 mAh', [16, 5, 6], 'battery', 1, 0], ['Base with strap lugs', [22.5, 6, 6], 'base', 1, 0], ['Vibration motor', [-5, 0, 0], 'motor', -1, 0], ['Motor cup', [6, -1, 0], 'cup', 1, 0], ['M2 screws', [-17.5, 4, 12.5], 'screws', -1, 0]],
+  apart: [['Button and switch cap', [8.5, 22.6, -11], 'slider', 1, 0], ['Lid with sound hole', [22, 18, 0], 'lid', 1, 0], ['INMP441 microphone', [-16.5, 20, -3.5], 'mic', -1, 0], ['XIAO ESP32-S3', [-20, 12, 5], 'pcb', -1, 24], ['PCB v1.1', [20, 10, 6], 'pcb', 1, 0], ['Battery, 350 mAh', [16, 5, 6], 'battery', 1, 0], ['Base with strap lugs', [22.5, 6, 6], 'base', 1, 0], ['Vibration motor', [-5, 0, 0], 'motor', -1, 0], ['Motor cup', [6, -1, 0], 'cup', 1, 0], ['M2 screws', [-17.5, 4, 12.5], 'screws', -1, 0]],
   under: [['Motor touches the skin', [0, -2.2, 0], 'cup', 1, -40], ['M2 screw', [17.5, 0.4, 12.5], 'screws', 1, 50], ['Spring bar', [-10, 3.4, 23], 'strap', -1, 40]]
 };
 const svg = document.querySelector('#labels svg'); let labs = [], labView = '';

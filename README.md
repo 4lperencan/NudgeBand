@@ -22,9 +22,10 @@ The detection uses signal processing, not machine learning.
 
 | Part | State |
 |---|---|
-| Smoke alarm detection | Tested on the computer only: 10 of 10 alarm tests passed. |
-| Doorbell learning | Tested on the computer only: 41 of 41 doorbell checks passed. |
-| Firmware for the ESP32 | In progress. |
+| Smoke alarm detection | Tested on the computer only: 10 of 10 test sounds correct (3 smoke alarms and 7 other sounds). |
+| Doorbell learning | Tested on the computer only: 59 of 60 doorbell checks passed. One very soft ring is missed. |
+| Wristband states | Tested on the computer only: 19 of 19 state tests passed. |
+| Firmware for the ESP32 | Compiles for both boards. Not tested on a board yet. |
 | PCB v1.1 | Designed in KiCad. Not ordered yet. |
 | Case | A 3D concept. The sizes are estimates, not measured yet. |
 | Real wristband | Nothing tested on the real wristband yet. |
@@ -50,8 +51,11 @@ The detection uses signal processing, not machine learning.
 1. Open this folder in CLion.
 2. Run the CMake target `Start_Semester_Final_Project` to test the smoke alarm detection.
 3. Run the CMake target `doorbell_test` to test the doorbell learning.
+4. Run the CMake target `wristband_test` to test the wristband states.
 
-Both programs read sound files from the sample folder in `code/alarm-detector/samples`. The path to this folder is written in the files `sound.cpp` and `doorbell_test.cpp`. If you run the tests on another computer, change this path in both files first.
+These programs read sound files from the sample folder in `code/alarm-detector/samples`. The path to this folder is written in the files `sound.cpp`, `doorbell_test.cpp` and `wristband_test.cpp`. If you run the tests on another computer, change this path in these files first.
+
+To build the firmware, open `code/firmware` in PlatformIO and build the environment `esp32dev` or `xiao`.
 
 ## 3D model
 
@@ -62,7 +66,7 @@ Download `web/wristband-3d.html` and open it in a browser. You can turn and zoom
 | Folder | What is inside |
 |---|---|
 | [docs](docs) | Analysis and Advice, Design and the figures |
-| [code](code) | Alarm detection tests (computer) and the firmware (in progress) |
+| [code](code) | Alarm detection and wristband tests (computer) and the firmware |
 | [case](case) | OpenSCAD case model and STL print files |
 | [web](web) | Interactive 3D page and its source files |
 | [pcb](pcb) | KiCad project, Gerbers and release files for the PCB |
