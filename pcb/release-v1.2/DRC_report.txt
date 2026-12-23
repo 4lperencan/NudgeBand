@@ -1,0 +1,132 @@
+** Drc report for wristkiCad.kicad_pcb **
+** Created on 2026-12-23T23:16:10 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 36 DRC violations **
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(65.6000 mm, 36.1000 mm): Rectangle of REF1 on B.Silkscreen
+    @(65.9600 mm, 36.6000 mm): PTH pad 1 [/VBAT_SW] of R3
+[text_thickness]: Text thickness out of range (rule 'Minimum Text' min thickness 0.1500 mm; actual 0.1200 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(51.7300 mm, 34.5900 mm): PCB text '2025 - 0rax - CERN-OHL-S-2.0' on B.Silkscreen
+[text_height]: Text height out of range (rule 'Minimum Text' min height 1.0000 mm; actual 0.6000 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(51.7300 mm, 34.5900 mm): PCB text '2025 - 0rax - CERN-OHL-S-2.0' on B.Silkscreen
+[text_height]: Text height out of range (rule 'Minimum Text' min height 1.0000 mm; actual 0.8000 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(50.4800 mm, 34.4700 mm): PCB text 'ESPHome XIAO Base' on B.Silkscreen
+[text_thickness]: Text thickness out of range (rule 'Minimum Text' min thickness 0.1500 mm; actual 0.1200 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(31.0500 mm, 33.1815 mm): Footprint text of U1 (XIAO)
+[text_height]: Text height out of range (rule 'Minimum Text' min height 1.0000 mm; actual 0.6000 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(31.0500 mm, 33.1815 mm): Footprint text of U1 (XIAO)
+[text_thickness]: Text thickness out of range (rule 'Minimum Text' min thickness 0.1500 mm; actual 0.1200 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(31.0500 mm, 49.8250 mm): Footprint text of U1 (MCU)
+[text_height]: Text height out of range (rule 'Minimum Text' min height 1.0000 mm; actual 0.6000 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(31.0500 mm, 49.8250 mm): Footprint text of U1 (MCU)
+[text_thickness]: Text thickness out of range (rule 'Minimum Text' min thickness 0.1500 mm; actual 0.1200 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(32.9960 mm, 32.2664 mm): Footprint text of U1 (5V)
+[text_height]: Text height out of range (rule 'Minimum Text' min height 1.0000 mm; actual 0.6000 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(32.9960 mm, 32.2664 mm): Footprint text of U1 (5V)
+[text_thickness]: Text thickness out of range (rule 'Minimum Text' min thickness 0.1500 mm; actual 0.1200 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(32.9960 mm, 50.7336 mm): Footprint text of U1 (D0)
+[text_height]: Text height out of range (rule 'Minimum Text' min height 1.0000 mm; actual 0.6000 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(32.9960 mm, 50.7336 mm): Footprint text of U1 (D0)
+[text_thickness]: Text thickness out of range (rule 'Minimum Text' min thickness 0.1500 mm; actual 0.1200 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(35.5360 mm, 32.2664 mm): Footprint text of U1 (GND)
+[text_height]: Text height out of range (rule 'Minimum Text' min height 1.0000 mm; actual 0.6000 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(35.5360 mm, 32.2664 mm): Footprint text of U1 (GND)
+[text_thickness]: Text thickness out of range (rule 'Minimum Text' min thickness 0.1500 mm; actual 0.1200 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(35.5360 mm, 50.7336 mm): Footprint text of U1 (D1)
+[text_height]: Text height out of range (rule 'Minimum Text' min height 1.0000 mm; actual 0.6000 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(35.5360 mm, 50.7336 mm): Footprint text of U1 (D1)
+[text_thickness]: Text thickness out of range (rule 'Minimum Text' min thickness 0.1500 mm; actual 0.1200 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(38.0760 mm, 32.2664 mm): Footprint text of U1 (3.3V)
+[text_height]: Text height out of range (rule 'Minimum Text' min height 1.0000 mm; actual 0.6000 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(38.0760 mm, 32.2664 mm): Footprint text of U1 (3.3V)
+[text_thickness]: Text thickness out of range (rule 'Minimum Text' min thickness 0.1500 mm; actual 0.1200 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(38.0760 mm, 50.7336 mm): Footprint text of U1 (D2)
+[text_height]: Text height out of range (rule 'Minimum Text' min height 1.0000 mm; actual 0.6000 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(38.0760 mm, 50.7336 mm): Footprint text of U1 (D2)
+[text_thickness]: Text thickness out of range (rule 'Minimum Text' min thickness 0.1500 mm; actual 0.1200 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(40.6160 mm, 32.2664 mm): Footprint text of U1 (MOSI)
+[text_height]: Text height out of range (rule 'Minimum Text' min height 1.0000 mm; actual 0.6000 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(40.6160 mm, 32.2664 mm): Footprint text of U1 (MOSI)
+[text_thickness]: Text thickness out of range (rule 'Minimum Text' min thickness 0.1500 mm; actual 0.1200 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(40.6160 mm, 50.7336 mm): Footprint text of U1 (D3)
+[text_height]: Text height out of range (rule 'Minimum Text' min height 1.0000 mm; actual 0.6000 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(40.6160 mm, 50.7336 mm): Footprint text of U1 (D3)
+[text_thickness]: Text thickness out of range (rule 'Minimum Text' min thickness 0.1500 mm; actual 0.1200 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(43.1560 mm, 32.2664 mm): Footprint text of U1 (MISO)
+[text_height]: Text height out of range (rule 'Minimum Text' min height 1.0000 mm; actual 0.6000 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(43.1560 mm, 32.2664 mm): Footprint text of U1 (MISO)
+[text_thickness]: Text thickness out of range (rule 'Minimum Text' min thickness 0.1500 mm; actual 0.1200 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(43.1560 mm, 50.7336 mm): Footprint text of U1 (SDA)
+[text_height]: Text height out of range (rule 'Minimum Text' min height 1.0000 mm; actual 0.6000 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(43.1560 mm, 50.7336 mm): Footprint text of U1 (SDA)
+[text_thickness]: Text thickness out of range (rule 'Minimum Text' min thickness 0.1500 mm; actual 0.1200 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(45.6960 mm, 32.2664 mm): Footprint text of U1 (SCK)
+[text_height]: Text height out of range (rule 'Minimum Text' min height 1.0000 mm; actual 0.6000 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(45.6960 mm, 32.2664 mm): Footprint text of U1 (SCK)
+[text_thickness]: Text thickness out of range (rule 'Minimum Text' min thickness 0.1500 mm; actual 0.1200 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(45.6960 mm, 50.7336 mm): Footprint text of U1 (SCL)
+[text_height]: Text height out of range (rule 'Minimum Text' min height 1.0000 mm; actual 0.6000 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(45.6960 mm, 50.7336 mm): Footprint text of U1 (SCL)
+[text_thickness]: Text thickness out of range (rule 'Minimum Text' min thickness 0.1500 mm; actual 0.1200 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(48.2360 mm, 32.2664 mm): Footprint text of U1 (RX)
+[text_height]: Text height out of range (rule 'Minimum Text' min height 1.0000 mm; actual 0.6000 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(48.2360 mm, 32.2664 mm): Footprint text of U1 (RX)
+[text_thickness]: Text thickness out of range (rule 'Minimum Text' min thickness 0.1500 mm; actual 0.1200 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(48.2360 mm, 50.7336 mm): Footprint text of U1 (TX)
+[text_height]: Text height out of range (rule 'Minimum Text' min height 1.0000 mm; actual 0.6000 mm)
+    Rule: Minimum Text; warning (excluded)
+    @(48.2360 mm, 50.7336 mm): Footprint text of U1 (TX)
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Drilled hole too close to other hole
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Silkscreen clearance
+    - PTH inside courtyard
+    - NPTH inside courtyard
+    - Footprint component type doesn't match footprint pads
+    - Footprint doesn't match copy in library
+
+** End of Report **

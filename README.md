@@ -4,7 +4,7 @@
 
 A wristband that vibrates when it hears a smoke alarm.
 
-A wristband that listens with a microphone and vibrates when it hears a smoke alarm. It is made for deaf and hard-of-hearing people, so they notice an alarm at home, also at night. This is my start semester final project at Fontys ICT, made by Alperen Can.
+A wristband that listens with a microphone and vibrates when it hears a smoke alarm. It is made for deaf and hard-of-hearing people, so they notice an alarm at home when they are awake, for example in another room or without hearing aids. It does not promise to wake a sleeping person. This is my start semester final project at Fontys ICT, made by Alperen Can.
 
 ![3D concept of the wristband](media/2026-12-23_wristband-3d-outside.png)
 
@@ -30,7 +30,8 @@ The detection uses signal processing, not machine learning.
 | Doorbell learning | Tested on the computer only: 59 of 60 doorbell checks passed. One very soft ring is missed. |
 | Wristband states | Tested on the computer only: 19 of 19 state tests passed. |
 | Firmware for the ESP32 | Compiles for both boards. Not tested on a board yet. |
-| PCB v1.1 | Designed in KiCad. Not ordered yet. |
+| PCB v1.2 | Designed in KiCad, with two resistors for the battery measurement. ERC and DRC passed. Not ordered yet (planned 27 December 2026). |
+| Decisions B1 to B15 | Written in the Decisions and Design documents (vibration, button, low battery warning). Not in the code yet. |
 | Case | A 3D concept. The sizes are estimates, not measured yet. |
 | Real wristband | Nothing tested on the real wristband yet. |
 
@@ -42,13 +43,13 @@ The detection uses signal processing, not machine learning.
 | Microphone | INMP441 (I2S), on 6 short wires behind the sound hole |
 | Vibration | 3 V coin motor, driven by a BC337 transistor with a 1N4148 diode |
 | Input | 6 x 6 mm push button (learn) and slide switch (on/off) |
-| Power | LiPo 3.7 V battery with a JST-PH plug |
+| Power | LiPo 3.7 V battery with a JST-PH plug, two 10k resistors measure the battery voltage |
 | Carrier PCB | My own 2-layer board, 40 x 30 mm |
 | Case | 3D printed case with a standard 20 mm watch strap |
 
-![PCB v1.1 top side](media/2026-12-22_pcb-v1.1-top.png)
+![PCB v1.2 top side](media/2026-12-23_pcb-v1.2-top.png)
 
-*PCB v1.1, top side (KiCad render).*
+*PCB v1.2, top side (KiCad render).*
 
 ## Run the tests
 
@@ -69,7 +70,7 @@ Download `web/wristband-3d.html` and open it in a browser. You can turn and zoom
 
 | Folder | What is inside |
 |---|---|
-| [docs](docs) | Analysis and Advice, Design and the figures |
+| [docs](docs) | Analysis and Advice, Design, Realisation, Validation, Decisions and the figures |
 | [code](code) | Alarm detection and wristband tests (computer) and the firmware |
 | [case](case) | OpenSCAD case model and STL print files |
 | [web](web) | Interactive 3D page and its source files |
@@ -77,7 +78,7 @@ Download `web/wristband-3d.html` and open it in a browser. You can turn and zoom
 | [media](media) | Pictures and renders |
 | [notes](notes) | Process log and research notes |
 
-More reading: [Analysis and Advice](docs/Analysis_Advice_AlperenCan.md), [Design](docs/Design_AlperenCan.md) and [process log](notes/process-log.md).
+More reading: [Analysis and Advice](docs/Analysis_Advice_AlperenCan.md), [Design](docs/Design_AlperenCan.md), [Decisions](docs/Decisions_AlperenCan.md) and [process log](notes/process-log.md).
 
 ## Credits and licences
 

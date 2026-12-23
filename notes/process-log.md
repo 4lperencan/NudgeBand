@@ -453,3 +453,20 @@ I accepted this first MoSCoW split:
 - Reason: a nudge is a small push, which is what the vibration does. "Band" shows that it is a wristband.
 - I did not use "hear the world", because the wristband does not make people hear, and it only recognises a few sounds.
 - Not checked: if another product uses this name.
+
+**Decisions about vibration, button and battery warning**
+- I made 15 decisions about the vibration, the button and the low battery warning. They are based on research into products and studies.
+- Main changes: the smoke alarm vibration gets the rhythm of the smoke alarm (3 x 0.5 s, then a pause). It goes on until the button is pressed. The mute time after a press goes from 60 s to 10 s. The doorbell and the learn mode get new signals. The learn mode waits 30 s. There is a power on signal and a short press check. I do not promise to wake a sleeping person.
+- Written in `docs/Decisions_AlperenCan.md`. The Design and Validation documents and the code do not have these values yet.
+- The low battery warning needs a battery measurement on the board. The plain XIAO ESP32-S3 cannot do this. I add two 10k resistors (R3, R4) to the schematic and to PCB v1.2 before the order on 27 December.
+
+**PCB v1.2: battery measurement (R3 and R4)**
+- What: two 10k resistors, R3 and R4, form a voltage divider: VBAT_SW - R3 - BAT_SENSE - R4 - GND. BAT_SENSE goes to XIAO D8 (GPIO7, ADC1). 4.2 V becomes 2.1 V and the divider takes about 0.21 mA. Version changed to v1.2.
+- Why: the low battery warning (decision B14). The plain XIAO ESP32-S3 cannot measure its own battery.
+- Who did what: I drew the schematic change, placed R3 and R4 and drew the tracks in KiCad. A GenAI tool proposed the circuit, the position and the route, corrected the label positions, the version text and the dates, exported the Gerber files and did the review.
+- Checks: ERC 0 errors and 0 warnings. DRC 0 errors, 0 unconnected pads and 36 warnings, all about text on the silkscreen. The 12 Gerber files match the board. A review against the JLCPCB limits found no problem.
+- Review notes: use an M2 screw with a head of at most 4 mm and no metal washer at H1 (top right), because the BAT_SENSE track is close. The ADC needs the highest range (11 or 12 dB). Measure when the motor is off and take the average of several samples. With SW2 off and USB connected, D8 shows the charger voltage and not the battery. Check the polarity of the battery plug before I connect it. The vertical resistors are about 8 to 9 mm high: to check in the case.
+- Files: `pcb/release-v1.2` (schematic, BOM, ERC, DRC), `pcb/gerber/gerber.zip` (v1.2), `pcb/release-v1.1/gerber_v1.1.zip` (old), `media/2026-12-23_pcb-v1.2-top.png` and `media/2026-12-23_pcb-v1.2-bottom.png`.
+- Documents changed: Design 0.4, Validation 0.2, Realisation 0.2, Analysis and Advice 0.5, Decisions 0.2 and the README. The user journey no longer has a sleeping user (B6). The old test results on the computer were made with the old times in the code (0.8 s, 60 s, 15 s). The code still has these old values.
+- Order plan: JLCPCB, 27 December, 5 boards, purple, 1.6 mm, LeadFree HASL, EuroPacket. Not ordered yet.
+- Next: order on 27 December. Then change the code to the decisions B1 to B15 in small steps, and run the tests again.

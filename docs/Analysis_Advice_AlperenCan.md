@@ -18,6 +18,7 @@ A wristband that vibrates when it hears a smoke alarm, for deaf and hard-of-hear
 | 0.2 | 22 December 2026 | Numbers for testing the requirements, my own weights and the choice of project idea |
 | 0.3 | 23 December 2026 | Parts, battery estimate, PCB status and planning updated |
 | 0.4 | 23 December 2026 | Own scores for the project ideas (section 2.4). Requirement types and test numbers, earlier battery estimate, risks, ethics and use of GenAI added, project name added |
+| 0.5 | 23 December 2026 | PCB version 1.2 and order plan updated. No promise to wake a sleeping person (decision B6). Requirements not changed. |
 
 > **Draft:** sources marked *(to check)* I still open and read before the final version. Text marked **TODO** is still open.
 
@@ -61,7 +62,7 @@ A wristband that vibrates when it hears a smoke alarm, for deaf and hard-of-hear
 ## 1. Project description
 
 ### 1.1 Context and problem
-Deaf and hard-of-hearing people often do not hear important sounds at home. The most dangerous one is a smoke alarm, for example at night.
+Deaf and hard-of-hearing people often do not hear important sounds at home. The most dangerous one is a smoke alarm, for example when the user is in another room or does not wear hearing aids.
 
 Existing alert systems put a transmitter at every sound source (smoke alarm, doorbell, phone). The user must buy and install a transmitter for each device (see section 2.1).
 
@@ -75,7 +76,7 @@ Table 1 shows who has an interest in the project.
 
 | Stakeholder | Interest |
 |---|---|
-| Deaf and hard-of-hearing people (end users) | Notice a smoke alarm at home, also at night. |
+| Deaf and hard-of-hearing people (end users) | Notice a smoke alarm at home when they are awake, for example in another room or without hearing aids. |
 | Teachers (Sreedevi S. Thayyakathe, Jeroen de Kort) | Approved my Passion Challenge proposal on 14 and 16 December 2026. They assess the result. |
 | Me (developer) | Learn hard embedded: C/C++, signal processing and PCB design. |
 
@@ -218,9 +219,9 @@ I build one wristband with everything inside (design A). Figure 1 shows the part
 | Microphone | INMP441 (I2S, digital), on 6 short wires | Listens. Sits behind the sound hole of the case. |
 | Vibration | 3 V coin motor (10 x 2.7 mm, max 100 mA) with a BC337 transistor and a 1N4148 diode | Warns the user. The diode protects the transistor from the motor's voltage spike. |
 | Input | 6 x 6 mm button ("learn") and SK-12D07 slide switch (on/off), on the PCB if it fits, otherwise connected with wires | Learn a doorbell. Switch the battery. |
-| Power | LiPo 3.7 V, 350 mAh, with a JST-PH plug | Battery. |
+| Power | LiPo 3.7 V, 350 mAh, with a JST-PH plug | Battery. Two 10 kΩ resistors (R3, R4 on the PCB, not the requirements) measure the battery voltage for the low battery warning. |
 | Capacitor | C1, 47 µF, next to the motor connector | Keeps the 3.3 V stable when the motor starts. |
-| Carrier PCB | My own 2-layer board, 40 x 30 mm, version 1.1, to be made by JLCPCB (not ordered yet) | Connects all parts. |
+| Carrier PCB | My own 2-layer board, 40 x 30 mm, version 1.2, to be made by JLCPCB (not ordered yet) | Connects all parts. |
 | Case | 3D printed, with a strap | Holds the parts on the wrist. |
 | Software | C/C++ with the Arduino framework (PlatformIO): I2S input, FFT, tone and T3 pattern check | Recognises the alarm. |
 
@@ -252,10 +253,10 @@ Hand-in: Friday 22 January 2027, 16:00. Christmas break: 21 December 2026 to 3 J
 |---|---|---|---|
 | Analyse | Project idea, existing products, smoke alarm research, hardware research | 13 to 15 Dec 2026 | Done: research notes, this document |
 | Advise | Choices for layout, method, board, microphone, motor driver, PCB maker | 13 to 16 Dec 2026 | Done: section 4.2 |
-| Design | Schematic and PCB in KiCad, design reviews, Gerber files, Design document, first 3D case concept | 14 to 23 Dec 2026 | Done: PCB v1.1 (C1 added, 22 Dec), draft Design document. To do: final case design |
+| Design | Schematic and PCB in KiCad, design reviews, Gerber files, Design document, first 3D case concept | 14 to 23 Dec 2026 | Done: PCB v1.2 (C1 added 22 Dec, R3 and R4 added 23 Dec), draft Design document 0.4. To do: final case design |
 | Realise | Alarm detection and first doorbell learning, tested with sound files on my computer | 22 to 23 Dec 2026 | Done on the computer. Not tested on a board yet |
 | Realise | Order parts: small parts and microphone | 22 Dec 2026 | Done: ordered |
-| Realise | Order PCB v1.1 | 27 to 28 Dec 2026 | Planned |
+| Realise | Order PCB v1.2 (JLCPCB, 5 boards) | 27 Dec 2026 | Planned |
 | Realise | Order the XIAO ESP32-S3 and the battery | 2 to 3 Jan 2027 | Planned |
 | Realise | Work at school: solder and test the board, software on the ESP32, 3D-printed case | After 4 Jan 2027 | Planned |
 | Validate | Test the requirements of section 3, demo | 11 to 17 Jan 2027 | Planned |
@@ -275,7 +276,7 @@ Table 9 shows the main risks of the project.
 |---|---|---|---|
 | A smoke alarm is missed | Medium | High: the user is not warned | Time limits made wider after a missed group. Test a real alarm. |
 | False alarm | Medium | Medium: the user may stop wearing it | Check the tone and the T3 pattern. Test R2. |
-| Battery lasts less than 6 hours | Medium | High: no warning later in the night | Measure the current. If needed, use less power or a bigger battery. |
+| Battery lasts less than 6 hours | Medium | High: no warning when the battery is empty | Measure the current. If needed, use less power or a bigger battery. |
 | LiPo damage or wrong polarity | Low | High: broken board or fire | + and - are marked on the PCB. Check the plug before connecting. |
 | PCB is late or wrong | Medium | Medium: no own board | ERC, DRC and design review. R6 is a Should. Keep a version with wires as backup. |
 | Microphone too soft at 3 metres | Medium | High: R1 fails | Measure the loudness with the real microphone and set the limit. |
@@ -287,7 +288,7 @@ Table 9 shows the main risks of the project.
 ---
 
 ## 7. Ethics and impact
-The sound is processed on the wristband. No recordings are saved or sent; only a fingerprint of the learned doorbell (numbers about its frequencies) is saved. A missed smoke alarm can be dangerous. The wristband is a prototype, not a certified product, and it must not be the only warning. It is not tested with deaf or hard-of-hearing users. A damaged LiPo battery can catch fire. The old battery and electronics are electronic waste and do not belong in the normal bin.
+The sound is processed on the wristband. No recordings are saved or sent; only a fingerprint of the learned doorbell (numbers about its frequencies) is saved. A missed smoke alarm can be dangerous. The wristband is a prototype, not a certified product, and it must not be the only warning. I make no promise that it wakes a sleeping person (decision B6, see `docs/Decisions_AlperenCan.md`): it is an extra aid when the user is awake, and it does not replace a normal alarm or a bed shaker. It is not tested with deaf or hard-of-hearing users. A damaged LiPo battery can catch fire. The old battery and electronics are electronic waste and do not belong in the normal bin.
 
 **TODO (Alperen):** do the TICT Quick Scan.
 

@@ -5,13 +5,13 @@
       "Application": "Pcbnew",
       "Version": "10.0.9"
     },
-    "CreationDate": "2026-12-22T15:15:27+03:00"
+    "CreationDate": "2026-12-23T23:16:11+03:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "wristkiCad",
       "GUID": "77726973-746b-4694-9361-642e6b696361",
-      "Revision": "v1.1"
+      "Revision": "v1.2"
     },
     "Size": {
       "X": 40.05,
