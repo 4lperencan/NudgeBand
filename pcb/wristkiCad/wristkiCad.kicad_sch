@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "Sound Alert Wristband - XIAO Carrier")
-		(date "2026-12-22")
-		(rev "v1.1")
+		(date "2026-12-23")
+		(rev "v1.2")
 		(company "Alperen Can - Fontys ICT")
 		(comment 1 "Based on esphome-xiao-base by 0rax (CERN-OHL-S-2.0)")
 		(comment 2 "https://github.com/0rax/esphome-xiao-base")
@@ -2447,10 +2447,6 @@
 		(uuid "7ff0d78c-e1ea-46aa-adda-424371d700e4")
 	)
 	(no_connect
-		(at 53.34 38.1)
-		(uuid "9fed647a-b1a8-4c22-8ff9-46189a47977d")
-	)
-	(no_connect
 		(at 53.34 40.64)
 		(uuid "b58ebf35-2f54-45c0-861a-d4d1c5819a24")
 	)
@@ -2547,6 +2543,16 @@
 			(type default)
 		)
 		(uuid "2dd6ed3b-d370-41ba-9759-0dbf1979699c")
+	)
+	(wire
+		(pts
+			(xy 210.82 35.56) (xy 218.44 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "36cb88f2-57e8-4775-b1bc-4d80d205ddd8")
 	)
 	(wire
 		(pts
@@ -2690,6 +2696,26 @@
 	)
 	(wire
 		(pts
+			(xy 218.44 22.86) (xy 218.44 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "633c8458-5a94-4f6d-a7e1-40950420891e")
+	)
+	(wire
+		(pts
+			(xy 210.82 30.48) (xy 210.82 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "64c9fb54-db29-41d8-97c5-d92ff8a1cfc6")
+	)
+	(wire
+		(pts
 			(xy 30.48 76.2) (xy 33.02 76.2)
 		)
 		(stroke
@@ -2787,6 +2813,26 @@
 			(type default)
 		)
 		(uuid "7a2369e9-83df-4757-8c54-f5009a274a02")
+	)
+	(wire
+		(pts
+			(xy 218.44 22.86) (xy 222.25 22.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7de2c316-94aa-4328-99fe-ff24c7476253")
+	)
+	(wire
+		(pts
+			(xy 53.34 38.1) (xy 58.42 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7fe9d00b-1f03-4b17-ae5a-b1bff60ea9e2")
 	)
 	(wire
 		(pts
@@ -2938,6 +2984,16 @@
 		)
 		(uuid "fef11934-8689-4caa-ae17-cb4f6a22bb18")
 	)
+	(label "BAT_SENSE"
+		(at 210.82 35.56 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "13ae0146-0de7-4071-a36f-1a2479145c81")
+	)
 	(label "BTN1"
 		(at 15.24 25.4 0)
 		(effects
@@ -2998,6 +3054,16 @@
 		)
 		(uuid "75daa3bd-41b5-4e74-b23b-acbeff303473")
 	)
+	(label "VBAT_SW"
+		(at 210.82 22.86 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9584c1b0-2556-4c9c-9709-8668faa01cef")
+	)
 	(label "MOTOR"
 		(at 106.68 38.1 0)
 		(effects
@@ -3057,6 +3123,16 @@
 			(justify left bottom)
 		)
 		(uuid "f4c691a8-e1b6-43a1-99ea-ad8234a1b1f2")
+	)
+	(label "BAT_SENSE"
+		(at 58.42 38.1 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fe4049e5-acde-4f01-9bd9-02bcdd4aeabe")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3418,6 +3494,88 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 222.25 26.67 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "30c54a94-76ef-4b53-9947-d4a059e8b046")
+		(property "Reference" "R4"
+			(at 224.79 25.3999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "10k"
+			(at 224.79 27.9399 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical"
+			(at 224.028 26.67 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 222.25 26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 222.25 26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e0b99c51-ede0-4c3e-8355-bfe8d54d1cb9")
+		)
+		(pin "2"
+			(uuid "ba3f89df-d745-4430-9ed5-28fb3e5a7ee5")
+		)
+		(instances
+			(project "wristkiCad"
+				(path "/76cb4e9e-c848-4f96-8850-cfdf3c15cc6a"
+					(reference "R4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Switch:SW_SPDT")
 		(at 138.43 82.55 0)
 		(unit 1)
@@ -3574,6 +3732,84 @@
 			(project "wristkiCad"
 				(path "/76cb4e9e-c848-4f96-8850-cfdf3c15cc6a"
 					(reference "#PWR02")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 222.25 30.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "49f6911d-6032-44a0-a2d9-5865e27aae7a")
+		(property "Reference" "#PWR016"
+			(at 222.25 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 222.25 35.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 222.25 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 222.25 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 222.25 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9e05ff06-25b6-41de-a415-c0aea27a7b29")
+		)
+		(instances
+			(project "wristkiCad"
+				(path "/76cb4e9e-c848-4f96-8850-cfdf3c15cc6a"
+					(reference "#PWR016")
 					(unit 1)
 				)
 			)
@@ -5632,6 +5868,88 @@
 			(project "wristkiCad"
 				(path "/76cb4e9e-c848-4f96-8850-cfdf3c15cc6a"
 					(reference "#PWR014")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 210.82 26.67 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "edc97a31-1b90-44f2-bc5c-d404b6484cf6")
+		(property "Reference" "R3"
+			(at 213.36 25.3999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 213.36 27.9399 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical"
+			(at 209.042 26.67 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 210.82 26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 210.82 26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "155bdab7-fe13-4170-bc3c-bfd9d6398057")
+		)
+		(pin "2"
+			(uuid "cc744367-3532-4f04-b54e-3d844f608d95")
+		)
+		(instances
+			(project "wristkiCad"
+				(path "/76cb4e9e-c848-4f96-8850-cfdf3c15cc6a"
+					(reference "R3")
 					(unit 1)
 				)
 			)
