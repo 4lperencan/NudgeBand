@@ -1,57 +1,153 @@
 #include <Arduino.h>
+#include <ESP_I2S.h>
+#include <Preferences.h>
 
-#include "detector.h"
+#include "wristband.h"
 
 const uint32_t SAMPLE_RATE = 22050;
-const float TONE = 3200;
-const float LOUDNESS = 7000;
+const uint32_t SKIP_MS = 300;
+const char* PREFS_NAMESPACE = "doorbell";
+const char* PREFS_KEY = "fingerprint";
 
+#ifdef WRISTBAND_XIAO
+const int BUTTON_PIN = 1;
+const int MOTOR_PIN = 2;
+const int I2S_SCK = 4;
+const int I2S_WS = 5;
+const int I2S_SD = 6;
+#else
+const int BUTTON_PIN = 27;
+const int MOTOR_PIN = 32;
+const int I2S_SCK = 26;
+const int I2S_WS = 25;
+const int I2S_SD = 33;
+#endif
+
+I2SClass mic;
+Wristband wristband(SAMPLE_RATE);
+Preferences preferences;
+int32_t raw[BLOCK_SIZE];
 int16_t samples[BLOCK_SIZE];
-AlarmDetector detector(SAMPLE_RATE);
+float fingerprint[BLOCK_SIZE / 2];
 
-bool beepIsOn(float time) {
-    float position = fmodf(time, 4.0f);
-    return position < 2.5f && fmodf(position, 1.0f) < 0.5f;
+Wristband::State lastState = wristband.state();
+uint32_t lastPrint = 0;
+
+void printState(Wristband::State state) {
+    Serial.print("state: ");
+    switch (state) {
+    case Wristband::State::Listening:
+        Serial.println("Listening");
+        break;
+    case Wristband::State::Alarm:
+        Serial.println("Alarm");
+        break;
+    case Wristband::State::Muted:
+        Serial.println("Muted");
+        break;
+    case Wristband::State::Learning:
+        Serial.println("Learning");
+        break;
+    case Wristband::State::Doorbell:
+        Serial.println("Doorbell");
+        break;
+    }
 }
 
-void makeBlock(uint32_t firstSample) {
-    for (size_t i = 0; i < BLOCK_SIZE; i++) {
-        uint32_t index = firstSample + i;
-        float time = static_cast<float>(index) / SAMPLE_RATE;
-        float phase = fmodf(TONE * (index % SAMPLE_RATE) / SAMPLE_RATE, 1.0f);
-        samples[i] = beepIsOn(time) ? LOUDNESS * sinf(2 * PI * phase) : 0;
+void loadSavedDoorbell() {
+    preferences.begin(PREFS_NAMESPACE, true);
+    size_t bytes = preferences.getBytesLength(PREFS_KEY);
+    size_t expected = wristband.doorbellFingerprintSize() * sizeof(float);
+    if (bytes != expected) {
+        Serial.println("doorbell: none saved");
+    } else {
+        preferences.getBytes(PREFS_KEY, fingerprint, expected);
+        if (wristband.loadDoorbell(fingerprint, wristband.doorbellFingerprintSize())) {
+            Serial.println("doorbell: loaded");
+        } else {
+            Serial.println("doorbell: saved data rejected");
+        }
     }
+    preferences.end();
+}
+
+void saveDoorbell() {
+    uint32_t start = micros();
+    preferences.begin(PREFS_NAMESPACE, false);
+    size_t written = preferences.putBytes(PREFS_KEY, fingerprint, sizeof(fingerprint));
+    preferences.end();
+    uint32_t elapsed = micros() - start;
+    if (written == sizeof(fingerprint)) {
+        Serial.println("doorbell: saved");
+    } else {
+        Serial.println("doorbell: save failed");
+    }
+    Serial.print("doorbell save time: ");
+    Serial.print(elapsed);
+    Serial.println(" us");
 }
 
 void setup() {
     Serial.begin(115200);
-    delay(2000);
+    loadSavedDoorbell();
+    pinMode(MOTOR_PIN, OUTPUT);
+    digitalWrite(MOTOR_PIN, LOW);
+    pinMode(BUTTON_PIN, INPUT_PULLUP);
 
-    const uint32_t blocks = 12 * SAMPLE_RATE / BLOCK_SIZE;
-    uint32_t slowest = 0;
-    uint64_t total = 0;
-    int alarms = 0;
-
-    for (uint32_t block = 0; block < blocks; block++) {
-        makeBlock(block * BLOCK_SIZE);
-
-        uint32_t start = micros();
-        bool alarm = detector.processBlock(samples);
-        uint32_t duration = micros() - start;
-
-        total += duration;
-        slowest = max(slowest, duration);
-        if (alarm) {
-            alarms++;
-        }
+    mic.setPins(I2S_SCK, I2S_WS, -1, I2S_SD);
+    if (!mic.begin(I2S_MODE_STD, SAMPLE_RATE, I2S_DATA_BIT_WIDTH_32BIT,
+                   I2S_SLOT_MODE_MONO, I2S_STD_SLOT_LEFT)) {
+        Serial.println("I2S begin failed");
+        return;
     }
 
-    float available = 1000.0f * BLOCK_SIZE / SAMPLE_RATE;
-    Serial.printf("Time for one block: %.2f ms\n", available);
-    Serial.printf("Average: %.2f ms\n", total / 1000.0f / blocks);
-    Serial.printf("Slowest: %.2f ms\n", slowest / 1000.0f);
-    Serial.printf("Alarms: %d, expected 3\n", alarms);
+    uint32_t skipBlocks = SAMPLE_RATE * SKIP_MS / 1000 / BLOCK_SIZE + 1;
+    for (uint32_t i = 0; i < skipBlocks; i++) {
+        mic.readBytes(reinterpret_cast<char*>(raw), BLOCK_SIZE * sizeof(int32_t));
+    }
+
+    Serial.println("ready");
 }
 
 void loop() {
+    size_t bytes = mic.readBytes(reinterpret_cast<char*>(raw), BLOCK_SIZE * sizeof(int32_t));
+    if (bytes < BLOCK_SIZE * sizeof(int32_t)) {
+        return;
+    }
+
+    for (size_t i = 0; i < BLOCK_SIZE; i++) {
+        samples[i] = static_cast<int16_t>(raw[i] >> 16);
+    }
+
+    float total = 0;
+    for (size_t i = 0; i < BLOCK_SIZE; i++) {
+        float value = samples[i];
+        total += value * value;
+    }
+    float loudness = sqrtf(total / BLOCK_SIZE);
+
+    bool pressed = digitalRead(BUTTON_PIN) == LOW;
+    bool motor = wristband.processBlock(samples, pressed);
+    digitalWrite(MOTOR_PIN, motor ? HIGH : LOW);
+
+    if (wristband.takeNewDoorbell()) {
+        const float* learned = wristband.doorbellFingerprint();
+        size_t count = wristband.doorbellFingerprintSize();
+        for (size_t i = 0; i < count; i++) {
+            fingerprint[i] = learned[i];
+        }
+        saveDoorbell();
+    }
+
+    Wristband::State state = wristband.state();
+    if (state != lastState) {
+        lastState = state;
+        printState(state);
+    }
+
+    if (millis() - lastPrint >= 2000) {
+        lastPrint = millis();
+        Serial.print("loudness: ");
+        Serial.println(loudness);
+    }
 }

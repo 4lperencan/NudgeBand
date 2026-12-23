@@ -5,7 +5,7 @@
 namespace {
 const float LOW_TONE = 2900;
 const float HIGH_TONE = 3500;
-const float LOUD_LIMIT = 300;
+const float LOUD_LIMIT = 100;
 const float TONE_LIMIT = 0.5f;
 
 const float SHORTEST_TONE = 0.2f;
@@ -19,8 +19,21 @@ const float LONG_PAUSE = 1.2f;
 AlarmDetector::AlarmDetector(uint32_t rate) : sampleRate(rate) {
 }
 
+void AlarmDetector::reset() {
+    blockCount = 0;
+    lastBlockTone = false;
+    wasLoud = false;
+    beepStart = 0;
+    beepEnd = 0;
+    beepCount = 0;
+}
+
 float AlarmDetector::time() const {
     return blockCount * (BLOCK_SIZE / sampleRate);
+}
+
+bool AlarmDetector::lastBlockHadTone() const {
+    return lastBlockTone;
 }
 
 bool AlarmDetector::isAlarmTone(const int16_t* samples) {
@@ -72,6 +85,7 @@ bool AlarmDetector::processBlock(const int16_t* samples) {
     }
 
     wasLoud = isLoud;
+    lastBlockTone = isLoud;
     blockCount++;
     return alarm;
 }

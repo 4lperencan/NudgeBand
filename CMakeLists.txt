@@ -14,3 +14,11 @@ add_executable(doorbell_test
         code/alarm-detector/doorbell.cpp
         code/alarm-detector/fft.cpp
         code/alarm-detector/wav.cpp)
+
+add_executable(wristband_test
+        code/alarm-detector/wristband_test.cpp
+        code/alarm-detector/wristband.cpp
+        code/alarm-detector/detector.cpp
+        code/alarm-detector/doorbell.cpp
+        code/alarm-detector/fft.cpp
+        code/alarm-detector/wav.cpp)

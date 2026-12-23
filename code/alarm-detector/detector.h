@@ -8,13 +8,16 @@
 class AlarmDetector {
 public:
     explicit AlarmDetector(uint32_t sampleRate);
+    void reset();
     bool processBlock(const int16_t* samples);
+    bool lastBlockHadTone() const;
     float time() const;
 
 private:
     Fft fft;
     float sampleRate;
     uint32_t blockCount = 0;
+    bool lastBlockTone = false;
 
     bool wasLoud = false;
     float beepStart = 0;
