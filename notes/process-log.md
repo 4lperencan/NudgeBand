@@ -377,3 +377,15 @@ I accepted this first MoSCoW split:
 - One block takes 23.22 ms. The calculation must be faster than that.
 - Compared FFT and Goertzel: `notes/research-fft-goertzel.md`. Both give the same result on all test sounds. Goertzel is not faster here, because the alarm range has 14 frequency steps. Advice: FFT, because the doorbell (R5) needs all frequencies. 
 - Decision: FFT. The new files are `code/alarm-detector/fft.h` and `fft.cpp`. Test: 10 of 10 sounds passed, with the same alarm times as before. The code compiles for the ESP32 board and the XIAO. The speed on a real board is not measured yet.
+
+**Doorbell learning (R5): first version on the computer**
+- Files: `code/alarm-detector/doorbell.h`, `doorbell.cpp` and `doorbell_test.cpp`.
+- How it works: after the start of learning, the software waits for a loud sound, takes 0.5 s of it and saves how strong each frequency is (a "fingerprint"). Later it compares the last 0.5 s with this fingerprint. A similarity of 0.85 or more is the learned doorbell.
+- Strongest tones measured: apartment about 6760 Hz, electronic about 861 Hz, classic about 775 and 646 Hz.
+- First test on the computer: the second ring is recognised for the two sounds that have a second ring, and all three are recognised with talking in the background. The highest similarity of a different sound was about 0.75 (people talking).
+- Weak point of the test: the classic doorbell has only one ring, so it is tested with the same recording plus talking.
+- Next: the states of the wristband in code, and a test with a real doorbell.
+
+**GitHub**
+- Publishing failed, because the 3D models in the KiCad library were only Git LFS links without content.
+- These models and the build files are now in `.gitignore`. They are not needed for the PCB.

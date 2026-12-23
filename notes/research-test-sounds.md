@@ -14,3 +14,11 @@ Search date: 22 December 2026. The pages list all sounds as CC0. Check the licen
 | Crowd chatter | BeeProductive | https://freesound.org/people/BeeProductive/sounds/380080 | 187.6 s | No alarm |
 
 No European smoke alarm with a free licence was found. A real alarm in the Netherlands still has to be recorded.
+
+## Doorbells
+
+| Sound | Author | Link | Length | File name | Licence |
+|---|---|---|---|---|---|
+| Apartment doorbell (two rings) | chimerical | https://freesound.org/s/106270/ | 13.2 s | 106270__chimerical__apartment-doorbell-x-2.wav | Attribution NonCommercial 4.0 |
+| Electronic doorbell (same tone two times) | shanaygroen | https://freesound.org/s/365575/ | 4.5 s | 365575__shanaygroen__electronlc-doorbell.wav | Attribution NonCommercial 3.0 |
+| Classic doorbell (one ring) | ultradust | https://freesound.org/s/168029/ | 6.5 s | 168029__ultradust__doorbell-1.wav | Attribution 4.0 |
