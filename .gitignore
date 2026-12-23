@@ -1,0 +1,9 @@
+.DS_Store
+~$*
+.idea/
+cmake-build-*/
+.pio/
+node_modules/
+.history/
+pcb/template-esphome-xiao-base/
+pcb/wristkiCad/libraries/**/3dmodels/

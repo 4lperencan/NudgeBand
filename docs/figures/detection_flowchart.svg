@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 720" width="900" height="720" font-family="Arial, Liberation Sans, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="720" fill="#FFFFFF"/>
+
+  <!-- shapes -->
+  <g fill="#EDE7F3" stroke="#1a1a1a" stroke-width="1.8">
+    <rect x="230" y="30" width="160" height="44" rx="22" ry="22"/>
+    <rect x="190" y="108" width="240" height="56"/>
+    <rect x="190" y="206" width="240" height="56"/>
+    <polygon points="310,290 460,350 310,410 160,350"/>
+    <polygon points="310,460 460,520 310,580 160,520"/>
+    <rect x="190" y="620" width="240" height="56"/>
+    <rect x="24" y="620" width="126" height="56"/>
+  </g>
+
+  <!-- text in shapes -->
+  <g fill="#111111" text-anchor="middle" font-size="14">
+    <text x="310" y="58" font-size="15" font-weight="bold">Start</text>
+    <text x="310" y="132">Read sound from</text>
+    <text x="310" y="150">microphone (I2S)</text>
+    <text x="310" y="230">FFT: calculate the</text>
+    <text x="310" y="248">frequencies</text>
+    <text x="310" y="336" font-size="13">Strong, narrow tone</text>
+    <text x="310" y="354" font-size="13">in the smoke alarm</text>
+    <text x="310" y="372" font-size="13">range?</text>
+    <text x="310" y="514" font-size="13">T3 rhythm?</text>
+    <text x="310" y="533" font-size="13">(3 beeps, then a pause)</text>
+    <text x="310" y="644">Vibrate until the</text>
+    <text x="310" y="662">button is pressed</text>
+    <text x="87" y="644">Muted:</text>
+    <text x="87" y="662">wait 1 minute</text>
+  </g>
+
+  <!-- arrows -->
+  <g fill="none" stroke="#1a1a1a" stroke-width="1.8" marker-end="url(#arrow)">
+    <path d="M310,74 V108"/>
+    <path d="M310,164 V206"/>
+    <path d="M310,262 V290"/>
+    <path d="M310,410 V460"/>
+    <path d="M310,580 V620"/>
+    <path d="M460,350 H740 V136 H430"/>
+    <path d="M460,520 H740 V350" marker-end="none"/>
+    <path d="M190,648 H150"/>
+    <path d="M87,620 V136 H190"/>
+  </g>
+
+  <!-- branch labels -->
+  <g fill="#111111" font-size="13" font-weight="bold">
+    <text x="320" y="440">Yes</text>
+    <text x="320" y="605">Yes</text>
+    <text x="470" y="342">No</text>
+    <text x="470" y="512">No</text>
+  </g>
+
+  <!-- legend -->
+  <g id="legend">
+    <rect x="590" y="560" width="280" height="120" fill="#FFFFFF" stroke="#1a1a1a" stroke-width="1.2"/>
+    <rect x="608" y="578" width="40" height="20" rx="10" ry="10" fill="#EDE7F3" stroke="#1a1a1a" stroke-width="1.5"/>
+    <polygon points="628,618 648,630 628,642 608,630" fill="#EDE7F3" stroke="#1a1a1a" stroke-width="1.5"/>
+    <path d="M608,668 H648" fill="none" stroke="#1a1a1a" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <g fill="#111111" font-size="13">
+      <text x="664" y="593">Start</text>
+      <text x="664" y="635">Decision</text>
+      <text x="664" y="673">Next step</text>
+    </g>
+  </g>
+</svg>
