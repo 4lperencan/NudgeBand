@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sound Alert Wristband</title>
+<meta name="author" content="Alperen Can">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&display=swap">
+<style>
+/* layout: the wristband fills the page, one control column beside it (below it on a phone) */
+:root{--ground:#dfe6e8;--ground2:#c3ced2;--ink:#14262d;--soft:#4b616a;--panel:#f3f6f7;--line:#b9c6cb;--key:#0e5a73;--on-key:#fff;--alarm:#b3261e;--ok:#1d6b45;--body:Archivo,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ground:#1f2c32;--ground2:#121b1f;--ink:#e6eef0;--soft:#9db2ba;--panel:#18242a;--line:#34474f;--key:#74c3dc;--on-key:#0b1c22;--alarm:#ff8b80;--ok:#7ed0a4;color-scheme:dark}}
+:root[data-theme="dark"]{--ground:#1f2c32;--ground2:#121b1f;--ink:#e6eef0;--soft:#9db2ba;--panel:#18242a;--line:#34474f;--key:#74c3dc;--on-key:#0b1c22;--alarm:#ff8b80;--ok:#7ed0a4;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--panel);color:var(--ink);font:15px/1.45 var(--body)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 372px;height:100%}
+.stage{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,var(--ground),var(--ground2));min-height:0}
+.stage canvas{display:block;position:absolute;inset:0;touch-action:none;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.stage canvas.hot{cursor:pointer}
+header{position:absolute;left:24px;top:20px;pointer-events:none;max-width:60%}
+h1{font-size:26px;line-height:1.1;margin:0 0 6px;font-weight:650;font-stretch:112%;text-wrap:balance}
+header p{margin:0;color:var(--soft);max-width:38ch}
+.labels{position:absolute;inset:0;pointer-events:none}
+.labels svg{position:absolute;inset:0;width:100%;height:100%}
+.labels line{stroke:var(--ink);stroke-width:1;opacity:.55}
+.labels circle{fill:var(--ink)}
+.lab{position:absolute;left:0;top:0;white-space:nowrap;font-size:13px;font-weight:600;background:var(--panel);color:var(--ink);padding:3px 8px;border-radius:3px}
+.dock{position:absolute;left:24px;right:24px;bottom:20px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.seg{display:flex;background:var(--panel);border-radius:6px;padding:3px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--key);outline-offset:2px}
+.seg button{padding:8px 14px;border-radius:4px;font-weight:550}
+.seg button[aria-pressed="true"]{background:var(--key);color:var(--on-key)}
+.apart{display:flex;align-items:center;gap:10px;background:var(--panel);border-radius:6px;padding:8px 14px}
+input[type=range]{accent-color:var(--key);width:130px}
+.sw{display:flex;gap:6px;background:var(--panel);border-radius:6px;padding:7px 9px}
+.sw button{width:26px;height:26px;border-radius:50%;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line)}
+.sw button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink)}
+.panel{overflow:auto;padding:22px max(20px,env(safe-area-inset-right,0px)) 26px 22px;display:flex;flex-direction:column;gap:22px;min-width:0}
+h2{font-size:15px;margin:0 0 10px;font-weight:650}
+.state{display:grid;gap:4px}
+.state b{font-size:24px;line-height:1.15;font-weight:650;font-stretch:108%}
+.state[data-s=Alarm] b{color:var(--alarm)}
+.state[data-s=Listening] b,.state[data-s=Doorbell] b{color:var(--ok)}
+.state p{margin:0;color:var(--soft);min-height:4.4em}
+.hear{display:block;width:100%;height:58px}
+.legend{display:flex;justify-content:space-between;color:var(--soft);font-size:13px;margin-top:4px;font-variant-numeric:tabular-nums}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.act{border:1px solid var(--line);border-radius:6px;padding:10px 12px;text-align:left;font-weight:600;min-height:62px;position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.act span{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.act:hover{border-color:var(--key)}
+.act[aria-pressed="true"]{border-color:var(--key);box-shadow:inset 0 0 0 1px var(--key)}
+.act i{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--key)}
+.mute{display:flex;gap:8px;align-items:center;margin-top:10px;color:var(--soft)}
+dl{margin:0;display:grid;gap:0}
+dl div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+dt{font-weight:600}dd{margin:0;color:var(--soft)}
+.note{color:var(--soft);font-size:13px;margin:0}
+@media (max-width:860px){html,body{height:auto}.app{display:block;height:auto}.stage{height:min(128vw,560px)}.panel{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}header{left:16px;top:14px;max-width:80%}h1{font-size:21px}header p{display:none}.dock{left:12px;right:12px;bottom:12px;gap:8px}.seg button{padding:8px 10px}.lab{font-size:11px;padding:2px 5px}.state p{min-height:0}}
+</style>
+</head>
+<body>
+<div class="app">
+  <main class="stage" id="stage">
+    <div class="labels" id="labels"><svg aria-hidden="true"></svg></div>
+    <header><h1>Sound Alert Wristband</h1><p>It listens for a smoke alarm and vibrates on your wrist. Drag to turn it. Press its button and switch.</p></header>
+    <div class="dock">
+      <div class="seg" role="group" aria-label="View">
+        <button id="v-worn" aria-pressed="true">Outside</button><button id="v-inside" aria-pressed="false">Inside</button><button id="v-apart" aria-pressed="false">Parts</button><button id="v-under" aria-pressed="false">Underside</button>
+      </div>
+      <label class="apart" id="apart" hidden>Spread <input type="range" id="spread" min="0" max="100" value="100"></label>
+      <div class="sw" id="colours" role="group" aria-label="Filament colour"></div>
+    </div>
+  </main>
+  <aside class="panel">
+    <section class="state" id="state" data-s="Listening" aria-live="polite"><b id="sname">Listening</b><p id="stext"></p></section>
+    <section>
+      <h2>What the microphone hears</h2>
+      <canvas class="hear" id="hear"></canvas>
+      <div class="legend"><span>4 s ago</span><span id="found">No alarm</span><span>now</span></div>
+    </section>
+    <section>
+      <h2>Try it</h2>
+      <div class="acts">
+        <button class="act" id="a-smoke" aria-pressed="false">Smoke alarm<span>Start the sound</span></button>
+        <button class="act" id="a-bell">Doorbell<span>Ring once</span></button>
+        <button class="act" id="a-learn">LEARN button<span>Press, or hold 3 s</span><i id="hold"></i></button>
+        <button class="act" id="a-power" aria-pressed="true">Power switch<span id="ptext">On</span></button>
+      </div>
+      <label class="mute"><input type="checkbox" id="audio" checked> Play the sounds on this device</label>
+    </section>
+    <section>
+      <h2>Printed case</h2>
+      <dl>
+        <div><dt>Size</dt><dd>45 x 35.4 x 25 mm, without the strap lugs</dd></div>
+        <div><dt>Printed parts</dt><dd>Base, lid, button, switch cap, motor cup</dd></div>
+        <div><dt>Strap</dt><dd>Standard 20 mm watch strap with spring bars</dd></div>
+        <div><dt>Closed with</dt><dd>Three M2 screws from below</dd></div>
+        <div><dt>Board</dt><dd>Own PCB v1.1, 40 x 30 mm, from the real KiCad file</dd></div>
+      </dl>
+    </section>
+    <p class="note">First concept. The size of the battery, the microphone module and the bought switch are estimates. The case changes after the real parts are measured.</p>
+  </aside>
+</div>
+<script type="module">/*BUNDLE*/</script>
+</body>
+</html>
