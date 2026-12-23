@@ -1,4 +1,8 @@
-# Realisation: Sound Alert Wristband
+# Realisation: NudgeBand
+
+*Feel what you can't hear*
+
+A wristband that vibrates when it hears a smoke alarm.
 
 What is built so far, how it was built, and who or what made each part.
 
@@ -12,7 +16,7 @@ What is built so far, how it was built, and who or what made each part.
 
 | Version | Date | What changed |
 |---|---|---|
-| 0.1 | 23 December 2026 | First draft: status, steps, tools, GenAI use with origin table, comparison with the design, GenAI statement at the start of section 4 |
+| 0.1 | 23 December 2026 | First draft: status, steps, tools, GenAI use with origin table, comparison with the design, GenAI statement at the start of section 4, project name added |
 
 > **Draft:** text marked **TODO** is still open.
 
@@ -27,7 +31,7 @@ What is built so far, how it was built, and who or what made each part.
 ---
 
 ## 1. What is built so far
-Nothing runs on a real board yet. The software is tested on my laptop with sound files. The PCB and the case are designed, but not made.
+NudgeBand does not run on a real board yet. The software is tested on my laptop with sound files. The PCB and the case are designed, but not made.
 
 | Part | Status on 23 December 2026 |
 |---|---|

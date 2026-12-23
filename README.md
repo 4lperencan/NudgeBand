@@ -1,4 +1,8 @@
-# Sound Alert Wristband
+# NudgeBand
+
+**Feel what you can't hear**
+
+A wristband that vibrates when it hears a smoke alarm.
 
 A wristband that listens with a microphone and vibrates when it hears a smoke alarm. It is made for deaf and hard-of-hearing people, so they notice an alarm at home, also at night. This is my start semester final project at Fontys ICT, made by Alperen Can.
 

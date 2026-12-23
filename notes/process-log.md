@@ -447,3 +447,9 @@ I accepted this first MoSCoW split:
 - I gave these scores after the project had started, so the table is not neutral proof. The documents say this.
 - I ran the smoke alarm test in CLion with the FFT version: 10 of 10 passed.
 - I ran the other two test programs in CLion: wristband_test 19 of 19, doorbell_test 59 of 60 (known FAIL: electronic doorbell at 10 % volume).
+
+**Project name**
+- I chose the project name NudgeBand with the slogan "Feel what you can't hear".
+- Reason: a nudge is a small push, which is what the vibration does. "Band" shows that it is a wristband.
+- I did not use "hear the world", because the wristband does not make people hear, and it only recognises a few sounds.
+- Not checked: if another product uses this name.

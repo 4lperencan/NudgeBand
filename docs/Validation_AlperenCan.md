@@ -1,4 +1,8 @@
-# Validation: Sound Alert Wristband
+# Validation: NudgeBand
+
+*Feel what you can't hear*
+
+A wristband that vibrates when it hears a smoke alarm.
 
 How I test that the wristband meets the requirements R1 to R7.
 
@@ -12,7 +16,7 @@ How I test that the wristband meets the requirements R1 to R7.
 
 | Version | Date | What changed |
 |---|---|---|
-| 0.1 | 23 December 2026 | First draft: test plan (V1-V8, T1-T7, user test) and round 1 results on the computer |
+| 0.1 | 23 December 2026 | First draft: test plan (V1-V8, T1-T7, user test) and round 1 results on the computer, project name added |
 
 > **Draft:** text marked **TODO** is still open. "Not tested yet" means the test still has to run.
 
@@ -30,7 +34,7 @@ How I test that the wristband meets the requirements R1 to R7.
 ---
 
 ## 1. What is tested and what counts as pass
-Verification checks whether I built the product right: does the code work and are the answers correct. Validation checks whether I built the right product: does the wristband meet the requirements and can the user reach their goal.
+Verification checks whether I built the product right: does the code work and are the answers correct. Validation checks whether I built the right product: does NudgeBand meet the requirements and can the user reach their goal.
 
 A test passes when the measured value is inside the limit that is written in the test. For example: at least 9 of 10 alarm vibrations within 6 seconds.
 

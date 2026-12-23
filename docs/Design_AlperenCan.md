@@ -1,4 +1,8 @@
-# Design: Sound Alert Wristband
+# Design: NudgeBand
+
+*Feel what you can't hear*
+
+A wristband that vibrates when it hears a smoke alarm.
 
 How the wristband works inside: the user, the hardware, the software and the case.
 
@@ -14,7 +18,7 @@ How the wristband works inside: the user, the hardware, the software and the cas
 |---|---|---|
 | 0.1 | 22 December 2026 | First draft: hardware design, pin table, link to the requirements |
 | 0.2 | 23 December 2026 | Detection values changed after tests with sound files, reason for FFT added (section 5.1), charging decision added (section 4.3), doorbell learning (section 5.3), loudness limit, stop button rule and first case concept (section 6) added |
-| 0.3 | 23 December 2026 | Traceability with files and tests (section 1), wording in section 5.1, use of GenAI added |
+| 0.3 | 23 December 2026 | Traceability with files and tests (section 1), wording in section 5.1, use of GenAI added, project name added |
 
 > **Draft:** text marked **TODO** is still open.
 
@@ -31,7 +35,7 @@ How the wristband works inside: the user, the hardware, the software and the cas
 ---
 
 ## 1. From requirements to design
-The requirements R1 to R7 come from my Analysis and Advice document (section 3). Table 1 shows where each requirement is in this design. Table 2 shows the files, tests and status.
+NudgeBand is the name of my wristband. The requirements R1 to R7 come from my Analysis and Advice document (section 3). Table 1 shows where each requirement is in this design. Table 2 shows the files, tests and status.
 
 | Requirement | MoSCoW | Design element | Section |
 |---|---|---|---|

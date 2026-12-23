@@ -1,4 +1,6 @@
-# Analysis and Advice: Sound Alert Wristband
+# Analysis and Advice: NudgeBand
+
+*Feel what you can't hear*
 
 A wristband that vibrates when it hears a smoke alarm, for deaf and hard-of-hearing people.
 
@@ -15,7 +17,7 @@ A wristband that vibrates when it hears a smoke alarm, for deaf and hard-of-hear
 | 0.1 | 17 December 2026 | First draft |
 | 0.2 | 22 December 2026 | Numbers for testing the requirements, my own weights and the choice of project idea |
 | 0.3 | 23 December 2026 | Parts, battery estimate, PCB status and planning updated |
-| 0.4 | 23 December 2026 | Own scores for the project ideas (section 2.4). Requirement types and test numbers, earlier battery estimate, risks, ethics and use of GenAI added |
+| 0.4 | 23 December 2026 | Own scores for the project ideas (section 2.4). Requirement types and test numbers, earlier battery estimate, risks, ethics and use of GenAI added, project name added |
 
 > **Draft:** sources marked *(to check)* I still open and read before the final version. Text marked **TODO** is still open.
 
@@ -64,7 +66,7 @@ Deaf and hard-of-hearing people often do not hear important sounds at home. The 
 Existing alert systems put a transmitter at every sound source (smoke alarm, doorbell, phone). The user must buy and install a transmitter for each device (see section 2.1).
 
 ### 1.2 Goal and main question
-**Goal:** I build a working prototype of a wristband. It listens with its own microphone and vibrates when it hears a smoke alarm.
+**Goal:** I build NudgeBand, a working prototype of a wristband. It listens with its own microphone and vibrates when it hears a smoke alarm.
 
 **Main question:** *How can I build a wristband that recognises a smoke alarm with a microphone and warns the user with vibration, using embedded C/C++ on a small microcontroller board?*
 

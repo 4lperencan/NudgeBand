@@ -1,4 +1,8 @@
-# Research: Sound Alert Wristband
+# Research: NudgeBand
+
+*Feel what you can't hear*
+
+A wristband that vibrates when it hears a smoke alarm.
 
 The research questions, how they were answered, and what is still unknown.
 
@@ -12,7 +16,7 @@ The research questions, how they were answered, and what is still unknown.
 
 | Version | Date | What changed |
 |---|---|---|
-| 0.1 | 23 December 2026 | First draft: questions, methods, results so far and next steps |
+| 0.1 | 23 December 2026 | First draft: questions, methods, results so far and next steps, project name added |
 
 > **Draft:** text marked **TODO** is still open. I have not read the sources marked *(to check)* yet.
 
@@ -30,7 +34,7 @@ The research questions, how they were answered, and what is still unknown.
 ---
 
 ## 1. Why this research
-Deaf and hard-of-hearing people can miss a smoke alarm, for example at night. I want to build a wristband that hears the alarm with its own microphone and then vibrates.
+Deaf and hard-of-hearing people can miss a smoke alarm, for example at night. I want to build a wristband, called NudgeBand, that hears the alarm with its own microphone and then vibrates.
 
 Before building it, I had to know which products exist, how software can recognise the alarm, and which parts fit on a wrist. The answers are now spread over the project documents and notes. This document puts them next to the research questions and shows how strong the evidence is.
 
