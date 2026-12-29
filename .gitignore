@@ -12,3 +12,4 @@ code/
 CMakeLists.txt
 *.md
 *.markdown
+!/README.md
