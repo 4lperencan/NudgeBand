@@ -1,11 +1,33 @@
 #include <stdio.h>
 #include <stdbool.h>
 
+static int beepCount = 0;
+
+bool isInRange(int value, int min, int max) {
+    return value >= min && value <= max;
+}
+
 bool isBeep(int durationMs) {
-    return durationMs >= 450 && durationMs <= 550;
+    return isInRange(durationMs,450,550);
 }
 bool isPause(int durationMs) {
-    return durationMs >= 1350 && durationMs <= 1650;
+   return isInRange(durationMs,1350,1650);
+}
+
+void onSound(int durationMs) {
+    if (isBeep(durationMs)) {
+        beepCount++;
+    }
+    else {
+        beepCount = 0;
+    }
+}
+bool hasThreeBeeps(void) {
+    return beepCount == 3;
+}
+
+bool isAlarm(int silenceMs) {
+   return hasThreeBeeps () && isPause(silenceMs);
 }
 int main() {
     printf("isBeep\n");
@@ -17,5 +39,45 @@ int main() {
     printf("%d\n", isPause(500));
     printf("%d\n", isPause(1350));
     printf("%d\n", isPause(1650));
+    onSound(500);
+    onSound(500);
+    onSound(500);
+    printf("Before reset\n");
+    printf("%d\n", hasThreeBeeps());
+    onSound(100);
+    printf("After reset\n");
+    printf("%d\n", hasThreeBeeps());
+    onSound(100);
+    printf("Test A\n");
+    onSound(500);
+    onSound(500);
+    onSound(500);
+    printf("%d\n", isAlarm(1500));
+    onSound(100);
+    printf("Test B\n");
+    onSound(500);
+    onSound(500);
+    onSound(500);
+    printf("%d\n", isAlarm(500));
+    onSound(100);
+    printf("Test C\n");
+    onSound(500);
+    onSound(500);
+    onSound(500);
+    onSound(500);
+    printf("%d\n", isAlarm(1500));
+    onSound(100);
+    printf("Test D\n");
+    onSound(500);
+    onSound(500);
+    onSound(500);
+    printf("%d\n", isAlarm(1500));
+
+
+
+
+
+
+
 
 }
