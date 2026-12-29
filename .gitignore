@@ -10,3 +10,5 @@ pcb/wristkiCad/libraries/**/3dmodels/
 media/
 code/
 CMakeLists.txt
+*.md
+*.markdown
