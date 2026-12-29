@@ -9,7 +9,7 @@ pcb/template-esphome-xiao-base/
 pcb/wristkiCad/libraries/**/3dmodels/
 media/
 code/
-CMakeLists.txt
+/CMakeLists.txt
 *.md
 *.markdown
 !/README.md
