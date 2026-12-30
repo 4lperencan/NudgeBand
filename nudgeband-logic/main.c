@@ -14,6 +14,10 @@ bool isPause(int durationMs) {
    return isInRange(durationMs,1350,1650);
 }
 
+bool isGap(int silenceMs) {
+    return isInRange(silenceMs, 450, 550);
+}
+
 void onSound(int durationMs) {
     if (isBeep(durationMs)) {
         beepCount++;
@@ -31,7 +35,7 @@ bool isAlarm(int silenceMs) {
 }
 
 void onSilence(int silenceMs) {
-    if (isPause(silenceMs)) {
+    if (!isGap(silenceMs)) {
         beepCount = 0;
     }
 
@@ -82,7 +86,7 @@ int main() {
     onSound(500);
     onSound(500);
     printf("%d\n", isAlarm(1500));
-    onSound(100);
+    onSilence(1500);
     onSound(500);
     onSound(500);
     onSound(500);
@@ -96,6 +100,23 @@ int main() {
     onSound(500);
     onSound(500);
     printf("%d\n", isAlarm(1500));
+    onSound(100);
+    printf("Test F\n");
+    onSound(500);
+    onSilence(5000);
+    onSound(500);
+    onSilence(5000);
+    onSound(500);
+    printf("%d\n", isAlarm(1500));
+    onSound(100);
+    printf("Test G\n");
+    onSound(500);
+    onSilence(500);
+    onSound(500);
+    onSilence(500);
+    onSound(500);
+    printf("%d\n", isAlarm(1500));
+
 
 
 
