@@ -29,6 +29,16 @@ bool hasThreeBeeps(void) {
 bool isAlarm(int silenceMs) {
    return hasThreeBeeps () && isPause(silenceMs);
 }
+
+void onSilence(int silenceMs) {
+    if (isPause(silenceMs)) {
+        beepCount = 0;
+    }
+
+}
+
+
+
 int main() {
     printf("isBeep\n");
     printf("%d\n", isBeep(500));
@@ -72,6 +82,22 @@ int main() {
     onSound(500);
     onSound(500);
     printf("%d\n", isAlarm(1500));
+    onSound(100);
+    onSound(500);
+    onSound(500);
+    onSound(500);
+    printf("%d\n", isAlarm(1500));
+    onSound(100);
+    printf("Test E\n");
+    onSound(500);
+    onSound(500);
+    onSilence(1500);
+    onSound(500);
+    onSound(500);
+    onSound(500);
+    printf("%d\n", isAlarm(1500));
+
+
 
 
 
