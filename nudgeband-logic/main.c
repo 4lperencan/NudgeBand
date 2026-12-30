@@ -40,7 +40,20 @@ void onSilence(int silenceMs) {
     }
 
 }
+int getPeak(int samples[],int count) {
+    int peak = 0;
+    for (int i = 0; i < count; i++) {
+        if (samples[i] > peak) {
+            peak = samples[i];
+        }
 
+    }
+    return peak;
+}
+
+bool isLoud(int peak) {
+  return peak > 1000;
+}
 
 
 int main() {
@@ -116,6 +129,17 @@ int main() {
     onSilence(500);
     onSound(500);
     printf("%d\n", isAlarm(1500));
+    onSound(100);
+    printf("Test H\n");
+    int samples[6] = {120,3000,80,2500,4000,60};
+    printf("%d\n", getPeak(samples,6));
+    printf("%d\n", isLoud(getPeak(samples,6)));
+    printf("Test I\n");
+    int quiet[4] = {5,12,8,3};
+    printf("%d\n", getPeak(quiet,4));
+    printf("%d\n", isLoud(getPeak(quiet,4)));
+
+
 
 
 
