@@ -2,6 +2,8 @@
 #include <stdbool.h>
 
 static int beepCount = 0;
+static int loudParts = 0;
+static int quietParts = 0;
 
 bool isInRange(int value, int min, int max) {
     return value >= min && value <= max;
@@ -53,6 +55,18 @@ int getPeak(int samples[],int count) {
 
 bool isLoud(int peak) {
   return peak > 1000;
+}
+
+void onPart(bool loud) {
+    if (loud) {
+        loudParts++;
+    }
+    else {
+        if (loudParts > 0) {
+            onSound(50 * loudParts);
+            loudParts = 0;
+        }
+    }
 }
 
 
@@ -138,6 +152,20 @@ int main() {
     int quiet[4] = {5,12,8,3};
     printf("%d\n", getPeak(quiet,4));
     printf("%d\n", isLoud(getPeak(quiet,4)));
+    printf("Loud Test\n");
+    for (int i = 0; i < 10; i++) {
+        onPart(true);
+    }
+    onPart(false);
+    printf("%d\n", beepCount);
+    printf("Short Sound test\n");
+    for (int i = 0; i < 2; i++) {
+        onPart(true);
+    }
+    onPart(false);
+    printf("%d\n", beepCount);
+
+
 
 
 
