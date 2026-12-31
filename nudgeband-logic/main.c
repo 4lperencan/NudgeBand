@@ -59,6 +59,10 @@ bool isLoud(int peak) {
 
 void onPart(bool loud) {
     if (loud) {
+        if (quietParts > 0) {
+            onSilence(50 * quietParts);
+            quietParts = 0;
+        }
         loudParts++;
     }
     else {
@@ -66,6 +70,13 @@ void onPart(bool loud) {
             onSound(50 * loudParts);
             loudParts = 0;
         }
+
+        quietParts++;
+    }
+}
+void sendParts(bool loud, int count) {
+    for (int i = 0; i < count; i++) {
+    onPart(loud);
     }
 }
 
@@ -164,6 +175,14 @@ int main() {
     }
     onPart(false);
     printf("%d\n", beepCount);
+    printf("Full Alarm Test\n");
+    sendParts(true, 10);
+    sendParts(false, 10);
+    sendParts(true, 10);
+    sendParts(false, 10);
+    sendParts(true, 10);
+    sendParts(false, 30);
+    printf("%d\n", isAlarm(50 * quietParts));
 
 
 
