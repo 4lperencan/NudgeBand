@@ -4,7 +4,7 @@
 
 A wristband that listens with a microphone and vibrates when it hears a smoke alarm. It is made for deaf and hard-of-hearing people, so they notice an alarm at home when they are awake, for example in another room or without hearing aids. It does not promise to wake a sleeping person. This is my start semester final project at Fontys ICT, made by Alperen Can.
 
-![My case design](docs/figures/2026-12-28_case-outside.png)
+![My case design](images/2026-12-28_case-outside.png)
 
 *My finished case design in Autodesk Fusion, not a photo.*
 
@@ -30,7 +30,7 @@ The detection will use signal processing, not machine learning.
 | Doorbell learning | Not written yet. |
 | Wristband states | Not written yet. |
 | PCB v1.2 | Designed in KiCad, with two resistors for the battery measurement. ERC and DRC passed. Ordered on 27 December 2026 (JLCPCB, 5 boards). |
-| Decisions B1 to B15 | Written in the Decisions and Design documents (vibration, button, low battery warning). The software for these decisions is not written yet. |
+| Decisions B1 to B15 | Decided (vibration, button, low battery warning). The software for these decisions is not written yet. |
 | Case | Drawing finished in Autodesk Fusion (base, lid and button cap). Not printed and not tested yet. |
 | Real wristband | Nothing tested on the real wristband yet. |
 
@@ -46,17 +46,17 @@ The detection will use signal processing, not machine learning.
 | Carrier PCB | My own 2-layer board, 40 x 30 mm |
 | Case | 3D printed case (base, lid and button cap) with a standard 20 mm watch strap |
 
-![PCB v1.2 top side](docs/figures/2026-12-23_pcb-v1.2-top.png)
+![PCB v1.2 top side](images/2026-12-23_pcb-v1.2-top.png)
 
 *PCB v1.2, top side (KiCad render).*
 
 ## Case
 
-![Parts of the case](docs/figures/2026-12-28_case-parts.png)
+![Parts of the case](images/2026-12-28_case-parts.png)
 
 *The three printed parts of the case, with the board inside. The grey blocks have the size of the battery and the XIAO.*
 
-![Switch side of the case](docs/figures/2026-12-28_case-switch-side.png)
+![Switch side of the case](images/2026-12-28_case-switch-side.png)
 
 *The side with the window for the slide switch.*
 
@@ -66,12 +66,10 @@ I drew the case in Autodesk Fusion, around the 3D file of my PCB. The drawing is
 
 | Folder | What is inside |
 |---|---|
-| [docs](docs) | Analysis and Advice, Research, Design, Realisation, Validation, Decisions and the figures |
+| [images](images) | Pictures for this page |
 | [nudgeband-logic](nudgeband-logic) | Pattern check in C, with tests that run on a computer |
 | [case](case) | Case design (Fusion and STEP files) |
 | [pcb](pcb) | KiCad project, Gerbers and release files for the PCB |
-
-More reading: [Analysis and Advice](docs/Analysis_Advice_AlperenCan_draft.pdf), [Research](docs/Research_AlperenCan_draft.pdf), [Design](docs/Design_AlperenCan_draft.pdf), [Realisation](docs/Realisation_AlperenCan_draft.pdf), [Validation](docs/Validation_AlperenCan_draft.pdf) and [Decisions](docs/Decisions_AlperenCan_draft.pdf).
 
 ## Credits and licences
 
