@@ -10,7 +10,7 @@ A wristband that listens with a microphone and vibrates when it hears a smoke al
 
 ## How it works
 
-This is the plan. The software is not written yet.
+This is the plan. The pattern check (step 4) is started: it works on my computer with test data, not yet with real sound. The other steps are not written yet.
 
 1. The microphone (INMP441) will send the sound to the microcontroller as digital audio (I2S).
 2. An FFT will calculate which frequencies are in the sound.
@@ -26,11 +26,11 @@ The detection will use signal processing, not machine learning.
 
 | Part | State |
 |---|---|
-| Smoke alarm detection | Not written yet. Planned after 3 January 2027. |
+| Smoke alarm detection | Started in C. The pattern check measures the beeps and the silences and recognises the T3 rhythm in a test on my computer. The microphone and the tone check are not written yet. |
 | Doorbell learning | Not written yet. |
 | Wristband states | Not written yet. |
 | PCB v1.2 | Designed in KiCad, with two resistors for the battery measurement. ERC and DRC passed. Ordered on 27 December 2026 (JLCPCB, 5 boards). |
-| Decisions B1 to B15 | Written in the Decisions and Design documents (vibration, button, low battery warning). The software is not written yet. |
+| Decisions B1 to B15 | Written in the Decisions and Design documents (vibration, button, low battery warning). The software for these decisions is not written yet. |
 | Case | Drawing finished in Autodesk Fusion (base, lid and button cap). Not printed and not tested yet. |
 | Real wristband | Nothing tested on the real wristband yet. |
 
@@ -67,6 +67,7 @@ I drew the case in Autodesk Fusion, around the 3D file of my PCB. The drawing is
 | Folder | What is inside |
 |---|---|
 | [docs](docs) | Analysis and Advice, Research, Design, Realisation, Validation, Decisions and the figures |
+| [nudgeband-logic](nudgeband-logic) | Pattern check in C, with tests that run on a computer |
 | [case](case) | Case design (Fusion and STEP files) |
 | [pcb](pcb) | KiCad project, Gerbers and release files for the PCB |
 
@@ -74,7 +75,7 @@ More reading: [Analysis and Advice](docs/Analysis_Advice_AlperenCan_draft.pdf), 
 
 ## Credits and licences
 
-- Code: MIT, see [LICENSE](LICENSE). The code is not written yet.
+- Code: MIT, see [LICENSE](LICENSE).
 - PCB (folder `pcb`): CERN-OHL-S-2.0, see [pcb/LICENSE](pcb/LICENSE). Source: https://github.com/4lperencan/NudgeBand
 - Case (folder `case`): CERN-OHL-S-2.0, see [case/LICENSE](case/LICENSE).
 - The PCB is based on [esphome-xiao-base](https://github.com/0rax/esphome-xiao-base) by 0rax, licence CERN-OHL-S-2.0. I changed it in December 2026: other parts, a new schematic and a new board layout for the wristband.
