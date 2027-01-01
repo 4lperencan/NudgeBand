@@ -72,12 +72,25 @@ void onPart(bool loud) {
         }
 
         quietParts++;
+        if (isAlarm( 50 * quietParts)) {
+            printf("ALARM!\n");
+            beepCount = 0;
+        }
     }
 }
 void sendParts(bool loud, int count) {
     for (int i = 0; i < count; i++) {
     onPart(loud);
     }
+}
+
+void sendAlarm(void) {
+    sendParts(true, 10);
+    sendParts(false, 10);
+    sendParts(true, 10);
+    sendParts(false, 10);
+    sendParts(true, 10);
+    sendParts(false, 30);
 }
 
 
@@ -176,13 +189,17 @@ int main() {
     onPart(false);
     printf("%d\n", beepCount);
     printf("Full Alarm Test\n");
-    sendParts(true, 10);
-    sendParts(false, 10);
-    sendParts(true, 10);
-    sendParts(false, 10);
+    sendAlarm();
+    printf("Two Alarms Test\n");
+    sendAlarm();
+    sendAlarm();
+    printf("Four Beeps Test\n");
+    for (int i = 0; i < 3; i++) {
+       sendParts(true, 10);
+        sendParts(false, 10);
+    }
     sendParts(true, 10);
     sendParts(false, 30);
-    printf("%d\n", isAlarm(50 * quietParts));
 
 
 
