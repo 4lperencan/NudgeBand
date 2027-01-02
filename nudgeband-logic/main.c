@@ -42,11 +42,21 @@ void onSilence(int silenceMs) {
     }
 
 }
+int makePositive(int value) {
+    if (value < 0) {
+        return -value;
+    }
+    else {
+        return value;
+    }
+}
 int getPeak(int samples[],int count) {
     int peak = 0;
     for (int i = 0; i < count; i++) {
-        if (samples[i] > peak) {
-            peak = samples[i];
+        int size = makePositive(samples[i]);
+        if (size > peak) {
+
+            peak = size;
         }
 
     }
@@ -200,19 +210,10 @@ int main() {
     }
     sendParts(true, 10);
     sendParts(false, 30);
-
-
-
-
-
-
-
-
-
-
-
-
-
+    printf("Test J\n");
+    int negative[4] = {-4000, 50, -3000, 20};
+    printf("%d\n", getPeak(negative,4));
+    printf("%d\n", isLoud(getPeak(negative,4)));
 
 
 }
